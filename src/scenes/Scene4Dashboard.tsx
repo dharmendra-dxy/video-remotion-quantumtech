@@ -20,7 +20,7 @@ export const Scene4Dashboard: React.FC = () => {
   const palette = useTheme();
 
   const presentCount = Math.round(
-    interpolate(frame, [28, 70], [0, 482], {
+    interpolate(frame, [18, 56], [0, 482], {
       extrapolateLeft: "clamp",
       extrapolateRight: "clamp",
       easing: EASE_OUT,
@@ -28,7 +28,7 @@ export const Scene4Dashboard: React.FC = () => {
   );
 
   const feePercent = Math.round(
-    interpolate(frame, [34, 78], [0, 94], {
+    interpolate(frame, [22, 62], [0, 94], {
       extrapolateLeft: "clamp",
       extrapolateRight: "clamp",
       easing: EASE_OUT,
@@ -36,14 +36,14 @@ export const Scene4Dashboard: React.FC = () => {
   );
 
   const avgResult = Math.round(
-    interpolate(frame, [40, 82], [0, 91], {
+    interpolate(frame, [26, 66], [0, 91], {
       extrapolateLeft: "clamp",
       extrapolateRight: "clamp",
       easing: EASE_OUT,
     })
   );
 
-  const chartProgress = interpolate(frame, [32, 92], [0, 1], {
+  const chartProgress = interpolate(frame, [20, 74], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: EASE_OUT,
@@ -394,7 +394,7 @@ export const Scene4Dashboard: React.FC = () => {
           icon={<IconCalendarCheck size={24} color={palette.lightAccentText} />}
           iconBg={COLORS.iceBg}
           text="Attendance"
-          startFrame={50}
+          startFrame={36}
           tiltDeg={-2.5}
         />
       </div>
@@ -404,7 +404,7 @@ export const Scene4Dashboard: React.FC = () => {
           icon={<IconRupee size={24} color={COLORS.teal} />}
           iconBg={COLORS.tealBg}
           text="Fees"
-          startFrame={64}
+          startFrame={50}
           tiltDeg={2.2}
         />
       </div>
@@ -414,7 +414,7 @@ export const Scene4Dashboard: React.FC = () => {
           icon={<IconAward size={24} color={COLORS.blueDark} />}
           iconBg={COLORS.royalBg}
           text="Results"
-          startFrame={78}
+          startFrame={64}
           tiltDeg={-1.8}
         />
       </div>

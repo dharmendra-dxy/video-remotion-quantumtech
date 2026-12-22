@@ -160,8 +160,8 @@ export const Scene1Hook: React.FC = () => {
             <MarkerHighlight
               color="#ef4444"
               textColor="#ffffff"
-              startFrame={34}
-              duration={16}
+              startFrame={68}
+              duration={14}
               paddingX={22}
               radius={20}
             >
@@ -199,7 +199,7 @@ export const Scene1Hook: React.FC = () => {
           icon={<IconCalendarX size={24} color={COLORS.red} />}
           iconBg={COLORS.redBg}
           text="Still on paper?"
-          startFrame={42}
+          startFrame={36}
           tiltDeg={-4}
         />
       </div>
@@ -209,7 +209,7 @@ export const Scene1Hook: React.FC = () => {
           icon={<IconAlertCircle size={24} color={COLORS.amber} />}
           iconBg={COLORS.amberBg}
           text="Manual entry"
-          startFrame={60}
+          startFrame={78}
           tiltDeg={3.5}
         />
       </div>

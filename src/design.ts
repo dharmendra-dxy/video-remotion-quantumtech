@@ -77,16 +77,16 @@ export const SAFE_TEXT_MAX_Y = 1344; // 70% of 1920px
 export const TRANSITION_FRAMES = 12;
 
 export const SCENE_DURATIONS = {
-  hook: 147, // ~4.9s
-  chaos: 192, // ~6.4s
-  pain: 162, // ~5.4s
-  dashboard: 177, // ~5.9s
-  search: 192, // ~6.4s
-  benefits: 117, // ~3.9s
-  cta: 135, // ~4.5s
+  hook: 144, // 0.00–4.40s (+12f overlap): "School 2027 mein, register 1997 wala?"
+  chaos: 156, // 4.40–9.20s (+12f overlap): "Haazri ek copy, fees doosri, result teesri file mein."
+  pain: 140, // 9.20–13.45s (+12f overlap): "Jab principal ko jaankari chahiye, toh staff panne palatta rehta hai."
+  dashboard: 130, // 13.45–17.40s (+12f overlap): "Hamara school management system yeh sab ek jagah rakhta hai."
+  search: 128, // 17.40–21.25s (+12f overlap): "Vidyarthi ka naam khojiye, aur uski poori jaankari saamne."
+  benefits: 111, // 21.25–24.55s (+12f overlap): "Kam kagaz, kam bhaag-daud, zyada control."
+  cta: 199, // 24.55–31.20s: "Apne school ke liye muft demo chahiye? Comment mein SCHOOL likhiye..."
 } as const;
 
-// 6 transitions × 12 frames = 72 frames overlap -> 1122 - 72 = 1050 frames = 35.0s
+// 6 transitions × 12 frames = 72 frames overlap -> 1008 - 72 = 936 frames = 31.20s (audio is 30.12s)
 export const TOTAL_DURATION_FRAMES =
   SCENE_DURATIONS.hook +
   SCENE_DURATIONS.chaos +

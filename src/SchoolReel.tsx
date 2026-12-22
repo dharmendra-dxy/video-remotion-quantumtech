@@ -24,11 +24,30 @@ export type SchoolReelProps = {
   readonly themeVariant?: ThemeVariantId;
 };
 
+/**
+ * Global scene start frames (accounting for 12-frame overlaps):
+ * - S1 Hook:      0   .. 144  (0.00s – 4.40s visible before cut)
+ * - S2 Chaos:     132 .. 288  (4.40s – 9.20s)
+ * - S3 Pain:      276 .. 416  (9.20s – 13.45s)
+ * - S4 Dashboard: 404 .. 534  (13.45s – 17.40s)
+ * - S5 Search:    522 .. 650  (17.40s – 21.25s)
+ * - S6 Benefits:  638 .. 749  (21.25s – 24.55s)
+ * - S7 CTA:       737 .. 936  (24.55s – 31.20s)
+ * Total: 936 frames = 31.20s (voiceover s1.mp3 is 30.12s = 904 frames)
+ */
 export const SchoolReel: React.FC<SchoolReelProps> = ({ themeVariant = "blue500" }) => {
   return (
     <ThemeProvider variant={themeVariant}>
       <AbsoluteFill>
-        {/* Background music bed (imported from reference repo) with gentle fade-in/out */}
+        {/* Primary Voiceover (30.12s = 904 frames) */}
+        <Audio
+          name="Voiceover (s1.mp3)"
+          src={staticFile("audio/reels/s1.mp3")}
+          durationInFrames={904}
+          volume={1}
+        />
+
+        {/* Ducked background music bed so the voice stays crystal clear */}
         <Audio
           name="Background music"
           src={staticFile("audio/bg-music.wav")}
@@ -36,64 +55,58 @@ export const SchoolReel: React.FC<SchoolReelProps> = ({ themeVariant = "blue500"
           volume={(f) =>
             interpolate(
               f,
-              [0, 30, TOTAL_DURATION_FRAMES - 60, TOTAL_DURATION_FRAMES],
-              [0, 0.14, 0.14, 0],
+              [0, 24, TOTAL_DURATION_FRAMES - 54, TOTAL_DURATION_FRAMES],
+              [0, 0.07, 0.07, 0],
               { extrapolateLeft: "clamp", extrapolateRight: "clamp" }
             )
           }
         />
 
-        {/* Scene transitions SFX */}
-        <Audio name="S1->S2 whoosh" src={staticFile("audio/whoosh.wav")} from={135} durationInFrames={24} volume={0.36} />
-        <Audio name="S2->S3 whip" src={staticFile("audio/whip.wav")} from={315} durationInFrames={20} volume={0.28} />
-        <Audio name="S3->S4 whoosh" src={staticFile("audio/whoosh.wav")} from={465} durationInFrames={24} volume={0.40} />
-        <Audio name="S4->S5 whoosh" src={staticFile("audio/whoosh.wav")} from={630} durationInFrames={24} volume={0.34} />
-        <Audio name="S5->S6 whip" src={staticFile("audio/whip.wav")} from={810} durationInFrames={20} volume={0.30} />
-        <Audio name="S6->S7 whoosh" src={staticFile("audio/whoosh.wav")} from={915} durationInFrames={24} volume={0.38} />
+        {/* Subtle scene transition SFX synced to cut frames */}
+        <Audio name="S1->S2 whoosh" src={staticFile("audio/whoosh.wav")} from={132} durationInFrames={24} volume={0.22} />
+        <Audio name="S2->S3 whip" src={staticFile("audio/whip.wav")} from={276} durationInFrames={20} volume={0.18} />
+        <Audio name="S3->S4 whoosh" src={staticFile("audio/whoosh.wav")} from={404} durationInFrames={24} volume={0.26} />
+        <Audio name="S4->S5 whoosh" src={staticFile("audio/whoosh.wav")} from={522} durationInFrames={24} volume={0.22} />
+        <Audio name="S5->S6 whip" src={staticFile("audio/whip.wav")} from={638} durationInFrames={20} volume={0.20} />
+        <Audio name="S6->S7 whoosh" src={staticFile("audio/whoosh.wav")} from={737} durationInFrames={24} volume={0.24} />
 
-        {/* S1 Hook popups */}
-        <Audio name="Hook popup 1" src={staticFile("audio/ping.wav")} from={42} durationInFrames={20} volume={0.24} />
-        <Audio name="Hook popup 2" src={staticFile("audio/ping.wav")} from={60} durationInFrames={20} volume={0.22} />
+        {/* S1 Hook cues (0..132) */}
+        <Audio name="Still on paper popup" src={staticFile("audio/ping.wav")} from={36} durationInFrames={18} volume={0.16} />
+        <Audio name="1997 red highlight" src={staticFile("audio/ob-paper-thud.wav")} from={68} durationInFrames={14} volume={0.22} />
+        <Audio name="Manual entry popup" src={staticFile("audio/ping.wav")} from={78} durationInFrames={18} volume={0.14} />
 
-        {/* S2 Chaos register slams & popups (starts at frame 135) */}
-        <Audio name="Attendance copy thud" src={staticFile("audio/ob-paper-thud.wav")} from={153} durationInFrames={16} volume={0.48} />
-        <Audio name="Attendance popup ping" src={staticFile("audio/ping.wav")} from={161} durationInFrames={20} volume={0.22} />
-        <Audio name="Fees register thud" src={staticFile("audio/ob-paper-thud.wav")} from={187} durationInFrames={16} volume={0.48} />
-        <Audio name="Fees popup ping" src={staticFile("audio/ping.wav")} from={195} durationInFrames={20} volume={0.22} />
-        <Audio name="Result file thud" src={staticFile("audio/ob-paper-thud.wav")} from={223} durationInFrames={16} volume={0.48} />
-        <Audio name="Result popup ping" src={staticFile("audio/ping.wav")} from={231} durationInFrames={20} volume={0.22} />
+        {/* S2 Chaos register slams (scene starts at 132) */}
+        <Audio name="Attendance copy thud" src={staticFile("audio/ob-paper-thud.wav")} from={146} durationInFrames={14} volume={0.28} />
+        <Audio name="Fees register thud" src={staticFile("audio/ob-paper-thud.wav")} from={184} durationInFrames={14} volume={0.28} />
+        <Audio name="Result file thud" src={staticFile("audio/ob-paper-thud.wav")} from={224} durationInFrames={14} volume={0.28} />
 
-        {/* S3 Pain moment (starts at frame 315) */}
-        <Audio name="Principal message ping" src={staticFile("audio/ping.wav")} from={333} durationInFrames={20} volume={0.30} />
-        <Audio name="Page turn 1" src={staticFile("audio/page-turn.wav")} from={355} durationInFrames={22} volume={0.38} />
-        <Audio name="Page turn 2" src={staticFile("audio/page-turn.wav")} from={383} durationInFrames={22} volume={0.36} />
-        <Audio name="Clock tick waiting" src={staticFile("audio/clock-tick.wav")} from={393} durationInFrames={45} volume={0.24} />
-        <Audio name="Not found alert" src={staticFile("audio/fd-error-beep.wav")} from={405} durationInFrames={18} volume={0.18} />
+        {/* S3 Pain moment (scene starts at 276) */}
+        <Audio name="Principal chat ping" src={staticFile("audio/ping.wav")} from={286} durationInFrames={18} volume={0.18} />
+        <Audio name="Page turn 1" src={staticFile("audio/page-turn.wav")} from={324} durationInFrames={20} volume={0.26} />
+        <Audio name="Page turn 2" src={staticFile("audio/page-turn.wav")} from={348} durationInFrames={20} volume={0.24} />
+        <Audio name="Clock tick" src={staticFile("audio/clock-tick.wav")} from={348} durationInFrames={36} volume={0.15} />
 
-        {/* S4 Dashboard reveal (starts at frame 465) */}
-        <Audio name="Dashboard reveal chime" src={staticFile("audio/ding.wav")} from={478} durationInFrames={36} volume={0.28} />
-        <Audio name="Attendance chip" src={staticFile("audio/switch.wav")} from={515} durationInFrames={18} volume={0.26} />
-        <Audio name="Fees chip" src={staticFile("audio/switch.wav")} from={529} durationInFrames={18} volume={0.26} />
-        <Audio name="Results chip" src={staticFile("audio/switch.wav")} from={543} durationInFrames={18} volume={0.26} />
+        {/* S4 Dashboard reveal (scene starts at 404) */}
+        <Audio name="Dashboard reveal chime" src={staticFile("audio/ding.wav")} from={416} durationInFrames={34} volume={0.20} />
+        <Audio name="Attendance chip" src={staticFile("audio/switch.wav")} from={440} durationInFrames={16} volume={0.16} />
+        <Audio name="Fees chip" src={staticFile("audio/switch.wav")} from={454} durationInFrames={16} volume={0.16} />
+        <Audio name="Results chip" src={staticFile("audio/switch.wav")} from={468} durationInFrames={16} volume={0.16} />
 
-        {/* S5 Student search (starts at frame 630) */}
-        <Audio name="Search typing" src={staticFile("audio/fd-keyboard-clatter.wav")} from={650} durationInFrames={40} volume={0.24} />
-        <Audio name="Profile card chime" src={staticFile("audio/ding.wav")} from={696} durationInFrames={38} volume={0.32} />
-        <Audio name="Attendance tile" src={staticFile("audio/switch.wav")} from={712} durationInFrames={18} volume={0.24} />
-        <Audio name="Fees tile" src={staticFile("audio/switch.wav")} from={728} durationInFrames={18} volume={0.24} />
-        <Audio name="Result tile" src={staticFile("audio/switch.wav")} from={744} durationInFrames={18} volume={0.24} />
-        <Audio name="Found 0.2s badge" src={staticFile("audio/ping.wav")} from={756} durationInFrames={20} volume={0.26} />
+        {/* S5 Student search (scene starts at 522) */}
+        <Audio name="Search typing" src={staticFile("audio/fd-keyboard-clatter.wav")} from={532} durationInFrames={34} volume={0.15} />
+        <Audio name="Profile card chime" src={staticFile("audio/ding.wav")} from={574} durationInFrames={34} volume={0.22} />
+        <Audio name="Found 0.2s badge" src={staticFile("audio/ping.wav")} from={616} durationInFrames={18} volume={0.18} />
 
-        {/* S6 Benefits cards (starts at frame 810) */}
-        <Audio name="Benefit 1 snap" src={staticFile("audio/switch.wav")} from={824} durationInFrames={18} volume={0.28} />
-        <Audio name="Benefit 2 snap" src={staticFile("audio/switch.wav")} from={846} durationInFrames={18} volume={0.28} />
-        <Audio name="Zyada control punch" src={staticFile("audio/oe-button-thunk.wav")} from={868} durationInFrames={20} volume={0.44} />
+        {/* S6 Benefits cards (scene starts at 638) */}
+        <Audio name="Kam kagaz snap" src={staticFile("audio/switch.wav")} from={646} durationInFrames={16} volume={0.18} />
+        <Audio name="Kam bhaag-daud snap" src={staticFile("audio/switch.wav")} from={672} durationInFrames={16} volume={0.18} />
+        <Audio name="Zyada control punch" src={staticFile("audio/oe-button-thunk.wav")} from={700} durationInFrames={18} volume={0.28} />
 
-        {/* S7 CTA (starts at frame 915) */}
-        <Audio name="CTA button pop" src={staticFile("audio/oe-button-thunk.wav")} from={935} durationInFrames={20} volume={0.42} />
-        <Audio name="Comment typing" src={staticFile("audio/fd-keyboard-clatter.wav")} from={953} durationInFrames={30} volume={0.24} />
-        <Audio name="Send click" src={staticFile("audio/click.wav")} from={989} durationInFrames={16} volume={0.42} />
-        <Audio name="CTA chime" src={staticFile("audio/ding.wav")} from={995} durationInFrames={40} volume={0.30} />
+        {/* S7 CTA (scene starts at 737) */}
+        <Audio name="CTA button pop" src={staticFile("audio/oe-button-thunk.wav")} from={799} durationInFrames={18} volume={0.26} />
+        <Audio name="Comment typing" src={staticFile("audio/fd-keyboard-clatter.wav")} from={815} durationInFrames={28} volume={0.15} />
+        <Audio name="Send click" src={staticFile("audio/click.wav")} from={851} durationInFrames={16} volume={0.28} />
+        <Audio name="CTA chime" src={staticFile("audio/ding.wav")} from={856} durationInFrames={36} volume={0.22} />
 
         <TransitionSeries>
           <TransitionSeries.Sequence name="S1 Hook" durationInFrames={SCENE_DURATIONS.hook}>

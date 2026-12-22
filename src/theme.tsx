@@ -71,10 +71,10 @@ export type ThemePalette = {
 };
 
 export const THEME_PALETTES: Record<ThemeVariantId, ThemePalette> = {
-  // VARIATION 1: Vibrant Tailwind blue-500 (#3b82f6) SaaS + crisp white
+  // REGISTERED THEME: "Blue-500" (v1) — Vibrant Tailwind blue-500 (#3b82f6) SaaS + crisp white
   blue500: {
     id: "blue500",
-    label: "V1 · Blue-500 Vibrant",
+    label: "Blue-500",
 
     heroBg: (gx, gy) =>
       `radial-gradient(ellipse 100% 80% at ${gx} ${gy}, #60a5fa 0%, #3b82f6 52%, #2563eb 100%)`,
@@ -140,10 +140,10 @@ export const THEME_PALETTES: Record<ThemeVariantId, ThemePalette> = {
     speedBadgeDark: true,
   },
 
-  // VARIATION 2: Airy All-Light Sky Blue (sky-100 / blue-100 / white) + dark accents
+  // REGISTERED THEME: "skyAiry" (v2) — Airy All-Light Sky Blue (sky-100 / blue-100 / white) + dark accents
   skyAiry: {
     id: "skyAiry",
-    label: "V2 · Sky Airy Light",
+    label: "skyAiry",
 
     heroBg: (gx, gy) =>
       `radial-gradient(ellipse 100% 80% at ${gx} ${gy}, #f0f9ff 0%, #e0f2fe 48%, #bae6fd 100%)`,
@@ -209,10 +209,10 @@ export const THEME_PALETTES: Record<ThemeVariantId, ThemePalette> = {
     speedBadgeDark: true,
   },
 
-  // VARIATION 3: Crisp Editorial White + Soft Ice Blue Wash + Royal Cobalt / Dark Contrast
+  // REGISTERED THEME: "IceCobalt" (v3) — Crisp Editorial White + Soft Ice Blue Wash + Royal Cobalt / Dark Contrast
   iceCobalt: {
     id: "iceCobalt",
-    label: "V3 · Ice & Cobalt",
+    label: "IceCobalt",
 
     heroBg: () =>
       `linear-gradient(155deg, #eff6ff 0%, #dbeafe 42%, #bfdbfe 100%)`,
@@ -277,6 +277,27 @@ export const THEME_PALETTES: Record<ThemeVariantId, ThemePalette> = {
     searchIconColor: "#60a5fa",
     speedBadgeDark: true,
   },
+};
+
+/**
+ * Named theme registry for reusable prompts & compositions.
+ * - "Blue-500"  (v1) -> blue500
+ * - "skyAiry"   (v2) -> skyAiry
+ * - "IceCobalt" (v3) -> iceCobalt
+ */
+export const THEME_REGISTRY = {
+  "Blue-500": THEME_PALETTES.blue500,
+  skyAiry: THEME_PALETTES.skyAiry,
+  IceCobalt: THEME_PALETTES.iceCobalt,
+} as const;
+
+export type RegisteredThemeName = keyof typeof THEME_REGISTRY;
+
+export const resolveThemeVariant = (name?: string): ThemeVariantId => {
+  const key = (name ?? "").trim().toLowerCase().replace(/[\s_]+/g, "-");
+  if (key === "v2" || key === "skyairy" || key === "sky-airy") return "skyAiry";
+  if (key === "v3" || key === "icecobalt" || key === "ice-cobalt") return "iceCobalt";
+  return "blue500";
 };
 
 const ThemeContext = createContext<ThemePalette>(THEME_PALETTES.blue500);

@@ -279,7 +279,7 @@ export const Scene2Chaos: React.FC = () => {
         badgeBg={COLORS.redBg}
         badgeText={COLORS.red}
         icon={<IconCalendarX size={34} color={COLORS.red} />}
-        startFrame={18}
+        startFrame={14}
         finalRotate={-3.5}
         finalX={-20}
         finalY={0}
@@ -309,7 +309,7 @@ export const Scene2Chaos: React.FC = () => {
         badgeBg={COLORS.royalBg}
         badgeText={COLORS.blue}
         icon={<IconFileText size={34} color={COLORS.blue} />}
-        startFrame={88}
+        startFrame={92}
         finalRotate={-2.2}
         finalX={-10}
         finalY={340}
@@ -322,7 +322,7 @@ export const Scene2Chaos: React.FC = () => {
           icon={<IconCalendarX size={24} color={COLORS.red} />}
           iconBg={COLORS.redBg}
           text="Attendance ek copy mein"
-          startFrame={26}
+          startFrame={20}
           tiltDeg={-2.2}
         />
       </div>
@@ -332,7 +332,7 @@ export const Scene2Chaos: React.FC = () => {
           icon={<IconRupee size={24} color={COLORS.amber} />}
           iconBg={COLORS.amberBg}
           text="Fees doosri mein"
-          startFrame={60}
+          startFrame={58}
           tiltDeg={2.4}
         />
       </div>
@@ -342,7 +342,7 @@ export const Scene2Chaos: React.FC = () => {
           icon={<IconFileText size={24} color={COLORS.blue} />}
           iconBg={COLORS.royalBg}
           text="Result teesri file mein"
-          startFrame={96}
+          startFrame={98}
           tiltDeg={-1.6}
         />
       </div>

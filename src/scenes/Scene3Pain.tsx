@@ -22,7 +22,7 @@ export const Scene3Pain: React.FC = () => {
   const pageNum = Math.min(
     184,
     Math.floor(
-      interpolate(frame, [38, 130], [12, 184], {
+      interpolate(frame, [46, 118], [12, 184], {
         extrapolateLeft: "clamp",
         extrapolateRight: "clamp",
       })
@@ -156,11 +156,11 @@ export const Scene3Pain: React.FC = () => {
           flexDirection: "column",
           gap: 8,
           maxWidth: 680,
-          opacity: interpolate(frame, [18, 28], [0, 1], {
+          opacity: interpolate(frame, [10, 20], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
           }),
-          scale: interpolate(frame, [18, 36], [0.65, 1], {
+          scale: interpolate(frame, [10, 28], [0.65, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
             easing: SPRING_POP,
@@ -199,7 +199,7 @@ export const Scene3Pain: React.FC = () => {
           iconBg={COLORS.amberBg}
           text={`Page ${pageNum}...`}
           subtext="Searching 6 registers"
-          startFrame={40}
+          startFrame={48}
           tiltDeg={3.5}
         />
       </div>
@@ -211,7 +211,7 @@ export const Scene3Pain: React.FC = () => {
           iconBg={COLORS.redBg}
           text="20 min later..."
           subtext="Still not found!"
-          startFrame={78}
+          startFrame={72}
           tiltDeg={-2.5}
         />
       </div>

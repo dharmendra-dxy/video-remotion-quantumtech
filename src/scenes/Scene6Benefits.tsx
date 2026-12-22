@@ -13,21 +13,21 @@ const ITEMS = [
     title: "Kam kagaz",
     subtitle: "100% digital, paperless school records",
     icon: IconLayers,
-    delay: 14,
+    delay: 8,
   },
   {
     num: "02",
     title: "Kam bhaag-daud",
     subtitle: "Instant search & zero register hunting",
     icon: IconZap,
-    delay: 36,
+    delay: 34,
   },
   {
     num: "03",
     title: "Zyada control",
     subtitle: "Live clarity for principals & admins",
     icon: IconShieldCheck,
-    delay: 58,
+    delay: 62,
     highlight: true,
   },
 ] as const;
@@ -222,7 +222,7 @@ export const Scene6Benefits: React.FC = () => {
           top: 1155,
           display: "flex",
           justifyContent: "center",
-          opacity: interpolate(frame, [74, 92], [0, 1], {
+          opacity: interpolate(frame, [72, 86], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
           }),

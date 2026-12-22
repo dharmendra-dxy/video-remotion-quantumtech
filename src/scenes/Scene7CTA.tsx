@@ -15,7 +15,7 @@ export const Scene7CTA: React.FC = () => {
 
   const ctaPulse = 1 + 0.035 * Math.sin(frame / 7);
   const typedCount = Math.floor(
-    interpolate(frame, [38, 68], [0, COMMENT_WORD.length], {
+    interpolate(frame, [78, 108], [0, COMMENT_WORD.length], {
       extrapolateLeft: "clamp",
       extrapolateRight: "clamp",
     })
@@ -195,13 +195,13 @@ export const Scene7CTA: React.FC = () => {
             alignItems: "center",
             gap: 16,
             scale:
-              interpolate(frame, [20, 38], [0.72, 1], {
+              interpolate(frame, [62, 78], [0.72, 1], {
                 extrapolateLeft: "clamp",
                 extrapolateRight: "clamp",
                 easing: SPRING_POP,
                 output: "perceptual-scale",
               }) * ctaPulse,
-            opacity: interpolate(frame, [20, 30], [0, 1], {
+            opacity: interpolate(frame, [62, 72], [0, 1], {
               extrapolateLeft: "clamp",
               extrapolateRight: "clamp",
             }),
@@ -224,11 +224,11 @@ export const Scene7CTA: React.FC = () => {
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            opacity: interpolate(frame, [32, 44], [0, 1], {
+            opacity: interpolate(frame, [70, 82], [0, 1], {
               extrapolateLeft: "clamp",
               extrapolateRight: "clamp",
             }),
-            translate: `0px ${interpolate(frame, [32, 46], [24, 0], {
+            translate: `0px ${interpolate(frame, [70, 84], [24, 0], {
               extrapolateLeft: "clamp",
               extrapolateRight: "clamp",
               easing: EASE_OUT,
@@ -246,7 +246,7 @@ export const Scene7CTA: React.FC = () => {
             }}
           >
             {typedWord.length > 0 ? typedWord : "Add a comment..."}
-            {frame >= 36 && frame < 85 && Math.floor(frame / 7) % 2 === 0 && (
+            {frame >= 74 && frame < 120 && Math.floor(frame / 7) % 2 === 0 && (
               <span
                 style={{
                   width: 4,
@@ -269,8 +269,8 @@ export const Scene7CTA: React.FC = () => {
               alignItems: "center",
               justifyContent: "center",
               scale:
-                frame >= 72 && frame <= 82
-                  ? interpolate(frame, [72, 77, 82], [1, 0.86, 1], {
+                frame >= 112 && frame <= 122
+                  ? interpolate(frame, [112, 117, 122], [1, 0.86, 1], {
                       extrapolateLeft: "clamp",
                       extrapolateRight: "clamp",
                     })
@@ -290,7 +290,7 @@ export const Scene7CTA: React.FC = () => {
             fontSize: 28,
             fontWeight: 700,
             color: palette.brandPillBg,
-            opacity: interpolate(frame, [50, 68], [0, 1], {
+            opacity: interpolate(frame, [118, 134], [0, 1], {
               extrapolateLeft: "clamp",
               extrapolateRight: "clamp",
             }),

@@ -21,15 +21,15 @@ export const Scene5Search: React.FC = () => {
   const palette = useTheme();
 
   const typedCount = Math.floor(
-    interpolate(frame, [20, 62], [0, FULL_NAME.length], {
+    interpolate(frame, [10, 44], [0, FULL_NAME.length], {
       extrapolateLeft: "clamp",
       extrapolateRight: "clamp",
     })
   );
   const typedText = FULL_NAME.slice(0, typedCount);
-  const cursorVisible = frame >= 18 && frame < 72 && Math.floor(frame / 8) % 2 === 0;
+  const cursorVisible = frame >= 8 && frame < 52 && Math.floor(frame / 7) % 2 === 0;
 
-  const cardOpenFrame = 66;
+  const cardOpenFrame = 52;
   const ringScale = 1 + 0.06 * Math.sin(frame / 9);
 
   return (
@@ -288,7 +288,7 @@ export const Scene5Search: React.FC = () => {
               bg: COLORS.iceBg,
               color: palette.lightAccentText,
               icon: <IconCalendarCheck size={28} color={palette.lightAccentText} />,
-              delay: 82,
+              delay: 64,
             },
             {
               label: "Fees Status",
@@ -297,7 +297,7 @@ export const Scene5Search: React.FC = () => {
               bg: COLORS.royalBg,
               color: COLORS.blueDark,
               icon: <IconRupee size={28} color={COLORS.blueDark} />,
-              delay: 98,
+              delay: 75,
             },
             {
               label: "Latest Result",
@@ -306,7 +306,7 @@ export const Scene5Search: React.FC = () => {
               bg: COLORS.amberBg,
               color: COLORS.amber,
               icon: <IconAward size={28} color={COLORS.amber} />,
-              delay: 114,
+              delay: 86,
             },
           ].map((item) => (
             <div
@@ -378,7 +378,7 @@ export const Scene5Search: React.FC = () => {
           iconBg="#38bdf8"
           text="Found in 0.2s"
           subtext="Zero page flipping"
-          startFrame={126}
+          startFrame={94}
           tiltDeg={-2.2}
           dark={palette.speedBadgeDark}
         />
