@@ -1,6 +1,6 @@
 import React from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
-import { COLORS } from "../design";
+import { useTheme } from "../theme";
 
 type BackdropProps = {
   readonly theme: "dark" | "light";
@@ -13,29 +13,25 @@ type BackdropProps = {
 export const Backdrop: React.FC<BackdropProps> = ({
   theme,
   glowX = "50%",
-  glowY = "42%",
+  glowY = "40%",
   glowColor,
   glowIntensity = 1,
 }) => {
   const frame = useCurrentFrame();
-  const isDark = theme === "dark";
+  const palette = useTheme();
+  const isHero = theme === "dark";
 
-  // Gentle organic drift for contour wave lines
   const waveShift = interpolate(frame, [0, 300], [0, -60], {
     extrapolateRight: "extend",
   });
 
   const pulse = 0.88 + 0.12 * Math.sin(frame / 18);
-  const dotColor = isDark ? COLORS.darkGridDot : COLORS.lightGridDot;
-  const waveColor = isDark ? COLORS.darkWave : COLORS.lightWave;
-
-  const baseBg = isDark
-    ? `radial-gradient(ellipse 95% 75% at ${glowX} ${glowY}, ${COLORS.darkBgMid} 0%, ${COLORS.darkBg} 52%, ${COLORS.darkBgDeep} 100%)`
-    : `radial-gradient(ellipse 100% 70% at ${glowX} ${glowY}, ${COLORS.lightBgGlow} 0%, ${COLORS.lightBg} 58%, #ffffff 100%)`;
-
-  const resolvedGlow =
-    glowColor ??
-    (isDark ? "rgba(150, 242, 61, 0.20)" : "rgba(150, 242, 61, 0.26)");
+  const dotColor = isHero ? palette.heroGridDot : palette.lightGridDot;
+  const waveColor = isHero ? palette.heroWave : palette.lightWave;
+  const baseBg = isHero
+    ? palette.heroBg(glowX, glowY)
+    : palette.lightBg(glowX, glowY);
+  const resolvedGlow = glowColor ?? (isHero ? palette.heroGlow : palette.lightGlow);
 
   return (
     <AbsoluteFill style={{ background: baseBg, overflow: "hidden" }}>
@@ -44,7 +40,7 @@ export const Backdrop: React.FC<BackdropProps> = ({
         style={{
           position: "absolute",
           inset: 0,
-          background: `radial-gradient(circle 480px at ${glowX} ${glowY}, ${resolvedGlow} 0%, transparent 72%)`,
+          background: `radial-gradient(circle 520px at ${glowX} ${glowY}, ${resolvedGlow} 0%, transparent 72%)`,
           opacity: glowIntensity * pulse,
           pointerEvents: "none",
         }}
@@ -58,7 +54,7 @@ export const Backdrop: React.FC<BackdropProps> = ({
       >
         <defs>
           <pattern
-            id={`dot-grid-${theme}`}
+            id={`dot-grid-${palette.id}-${theme}`}
             width="44"
             height="44"
             patternUnits="userSpaceOnUse"
@@ -66,7 +62,7 @@ export const Backdrop: React.FC<BackdropProps> = ({
             <circle cx="2" cy="2" r="1.9" fill={dotColor} />
           </pattern>
         </defs>
-        <rect width="100%" height="100%" fill={`url(#dot-grid-${theme})`} />
+        <rect width="100%" height="100%" fill={`url(#dot-grid-${palette.id}-${theme})`} />
       </svg>
 
       {/* Subtle flowing contour wave lines */}

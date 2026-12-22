@@ -5,6 +5,7 @@ import { IconCalendarX, IconFileText, IconRupee } from "../components/Icons";
 import { LimeThread } from "../components/LimeThread";
 import { PillPopup, TopBadge, WavyUnderline } from "../components/Popups";
 import { COLORS, EASE_OUT, FONT_FAMILY, SHADOW, SPRING_POP } from "../design";
+import { useTheme } from "../theme";
 
 type RegisterBookProps = {
   readonly label: string;
@@ -43,7 +44,7 @@ const RegisterBook: React.FC<RegisterBookProps> = ({
     easing: SPRING_POP,
   });
 
-  const slideY = interpolate(frame, [startFrame, startFrame + 22], [-180, finalY], {
+  const slideY = interpolate(frame, [startFrame, startFrame + 22], [-150, finalY], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: EASE_OUT,
@@ -55,17 +56,17 @@ const RegisterBook: React.FC<RegisterBookProps> = ({
     easing: SPRING_POP,
   });
 
-  const floatY = Math.sin((frame - startFrame) / 18) * 6;
+  const floatY = Math.sin((frame - startFrame) / 18) * 5;
 
   return (
     <div
       style={{
         position: "absolute",
         left: "50%",
-        top: 660,
-        marginLeft: -370,
-        width: 740,
-        height: 215,
+        top: 460,
+        marginLeft: -375,
+        width: 750,
+        height: 158,
         zIndex,
         translate: `${slideX}px ${slideY + floatY}px`,
         rotate: `${rot}deg`,
@@ -79,13 +80,13 @@ const RegisterBook: React.FC<RegisterBookProps> = ({
       <div
         style={{
           position: "absolute",
-          right: -46,
-          top: 42,
-          width: 78,
-          height: 52,
-          borderRadius: "0 12px 12px 0",
+          right: -42,
+          top: 30,
+          width: 70,
+          height: 44,
+          borderRadius: "0 10px 10px 0",
           background: tabColor,
-          boxShadow: "0 8px 18px rgba(0,0,0,0.28)",
+          boxShadow: "0 8px 18px rgba(15,23,42,0.18)",
           rotate: "4deg",
         }}
       />
@@ -95,50 +96,50 @@ const RegisterBook: React.FC<RegisterBookProps> = ({
         style={{
           width: "100%",
           height: "100%",
-          borderRadius: 28,
-          background: "#faf6ee",
-          boxShadow: SHADOW.cardDark,
+          borderRadius: 24,
+          background: "#ffffff",
+          boxShadow: SHADOW.card,
           display: "flex",
           overflow: "hidden",
-          border: "2px solid rgba(255,255,255,0.22)",
+          border: "1.5px solid rgba(15,23,42,0.08)",
         }}
       >
         {/* Hardbound cloth spine */}
         <div
           style={{
-            width: 82,
+            width: 72,
             height: "100%",
             background: spineColor,
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
             justifyContent: "center",
-            gap: 18,
-            boxShadow: "inset -10px 0 18px rgba(0,0,0,0.22)",
+            gap: 14,
+            boxShadow: "inset -10px 0 18px rgba(0,0,0,0.20)",
           }}
         >
-          <div style={{ width: 44, height: 4, borderRadius: 4, background: "rgba(255,255,255,0.3)" }} />
-          <div style={{ width: 44, height: 4, borderRadius: 4, background: "rgba(255,255,255,0.3)" }} />
-          <div style={{ width: 44, height: 4, borderRadius: 4, background: "rgba(255,255,255,0.3)" }} />
+          <div style={{ width: 38, height: 4, borderRadius: 4, background: "rgba(255,255,255,0.34)" }} />
+          <div style={{ width: 38, height: 4, borderRadius: 4, background: "rgba(255,255,255,0.34)" }} />
+          <div style={{ width: 38, height: 4, borderRadius: 4, background: "rgba(255,255,255,0.34)" }} />
         </div>
 
         {/* Cover face */}
         <div
           style={{
             flex: 1,
-            padding: "28px 34px",
+            padding: "20px 28px",
             display: "flex",
             alignItems: "center",
-            gap: 24,
+            gap: 20,
             background:
-              "repeating-linear-gradient(0deg, transparent, transparent 29px, rgba(16,47,27,0.05) 29px, rgba(16,47,27,0.05) 31px), #fcf9f2",
+              "repeating-linear-gradient(0deg, transparent, transparent 25px, rgba(59,130,246,0.06) 25px, rgba(59,130,246,0.06) 27px), #ffffff",
           }}
         >
           <div
             style={{
-              width: 78,
-              height: 78,
-              borderRadius: 22,
+              width: 66,
+              height: 66,
+              borderRadius: 18,
               background: badgeBg,
               display: "flex",
               alignItems: "center",
@@ -149,10 +150,10 @@ const RegisterBook: React.FC<RegisterBookProps> = ({
             {icon}
           </div>
 
-          <div style={{ display: "flex", flexDirection: "column", gap: 6, flex: 1 }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: 4, flex: 1 }}>
             <div
               style={{
-                fontSize: 42,
+                fontSize: 36,
                 fontWeight: 800,
                 color: COLORS.lightText,
                 letterSpacing: "-0.025em",
@@ -163,9 +164,9 @@ const RegisterBook: React.FC<RegisterBookProps> = ({
             </div>
             <div
               style={{
-                fontSize: 27,
+                fontSize: 23,
                 fontWeight: 600,
-                color: COLORS.lightSubtext,
+                color: "#475569",
               }}
             >
               {sublabel}
@@ -176,9 +177,9 @@ const RegisterBook: React.FC<RegisterBookProps> = ({
             style={{
               background: badgeBg,
               color: badgeText,
-              padding: "10px 18px",
-              borderRadius: 12,
-              fontSize: 22,
+              padding: "8px 16px",
+              borderRadius: 10,
+              fontSize: 19,
               fontWeight: 800,
               letterSpacing: "0.02em",
             }}
@@ -193,45 +194,46 @@ const RegisterBook: React.FC<RegisterBookProps> = ({
 
 export const Scene2Chaos: React.FC = () => {
   const frame = useCurrentFrame();
+  const palette = useTheme();
 
   return (
     <AbsoluteFill style={{ fontFamily: FONT_FAMILY }}>
       <Backdrop
         theme="dark"
         glowX="50%"
-        glowY="52%"
-        glowColor="rgba(255, 196, 61, 0.16)"
-        glowIntensity={1.0}
+        glowY="46%"
       />
 
-      {/* Signature tangled neon-lime chaos scribble loop (inspired by Truetym f_6s.png!) */}
+      {/* Signature tangled chaos scribble loop */}
       <LimeThread
-        path="M -40 1620 C 120 1540, 260 1380, 320 1200 C 390 980, 120 790, 240 650 C 370 500, 860 540, 910 750 C 960 950, 160 1120, 150 930 C 140 720, 780 620, 840 860 C 900 1090, 260 1240, 420 1080 C 580 920, 940 1210, 1120 1140"
+        path="M -40 1620 C 120 1520, 240 1240, 320 1000 C 390 760, 110 560, 240 460 C 380 350, 860 400, 920 620 C 970 810, 140 940, 150 760 C 160 560, 790 480, 850 720 C 910 950, 260 1100, 440 950 C 600 810, 940 1140, 1120 1060"
         startFrame={10}
         endFrame={86}
         strokeWidth={6}
+        color={palette.heroThread}
+        opacity={palette.heroIsDarkText ? 0.65 : 0.9}
       />
 
       {/* Header */}
       <div
         style={{
           position: "absolute",
-          top: 132,
+          top: 116,
           left: 72,
           right: 72,
           display: "flex",
           flexDirection: "column",
           alignItems: "flex-start",
-          gap: 24,
+          gap: 20,
         }}
       >
         <TopBadge text="Roz ki problem" dark startFrame={0} />
 
         <div
           style={{
-            fontSize: 88,
+            fontSize: 84,
             fontWeight: 800,
-            color: "#ffffff",
+            color: palette.heroText,
             lineHeight: 1.06,
             letterSpacing: "-0.035em",
             opacity: interpolate(frame, [2, 16], [0, 1], {
@@ -246,10 +248,21 @@ export const Scene2Chaos: React.FC = () => {
           }}
         >
           Alag-alag{" "}
-          <span style={{ color: COLORS.lime, position: "relative", display: "inline-block" }}>
+          <span
+            style={{
+              color: palette.heroAccentText,
+              position: "relative",
+              display: "inline-block",
+            }}
+          >
             copies,
             <div style={{ position: "absolute", left: 0, right: 0, bottom: -8 }}>
-              <WavyUnderline color={COLORS.lime} startFrame={16} duration={18} strokeWidth={8} />
+              <WavyUnderline
+                color={palette.heroUnderline}
+                startFrame={16}
+                duration={18}
+                strokeWidth={8}
+              />
             </div>
           </span>
           <br />
@@ -261,76 +274,76 @@ export const Scene2Chaos: React.FC = () => {
       <RegisterBook
         label="Attendance Copy"
         sublabel="Daily roll call · Class 1–10"
-        spineColor="#7c2d2d"
+        spineColor="#e11d48"
         tabColor="#facc15"
         badgeBg={COLORS.redBg}
         badgeText={COLORS.red}
-        icon={<IconCalendarX size={38} color={COLORS.red} />}
+        icon={<IconCalendarX size={34} color={COLORS.red} />}
         startFrame={18}
-        finalRotate={-4.5}
-        finalX={-24}
-        finalY={-10}
+        finalRotate={-3.5}
+        finalX={-20}
+        finalY={0}
         zIndex={1}
       />
 
       <RegisterBook
         label="Fees Register"
         sublabel="Receipts, dues & ledgers"
-        spineColor="#1f4d31"
-        tabColor="#ff7aa2"
+        spineColor="#1d4ed8"
+        tabColor="#fb7185"
         badgeBg={COLORS.amberBg}
         badgeText={COLORS.amber}
-        icon={<IconRupee size={38} color={COLORS.amber} />}
+        icon={<IconRupee size={34} color={COLORS.amber} />}
         startFrame={52}
-        finalRotate={3.8}
-        finalX={22}
-        finalY={215}
+        finalRotate={3.0}
+        finalX={20}
+        finalY={170}
         zIndex={2}
       />
 
       <RegisterBook
         label="Result File"
         sublabel="Marks sheets & reports"
-        spineColor="#2c4466"
-        tabColor="#96f23d"
-        badgeBg={COLORS.blueBg}
+        spineColor="#0284c7"
+        tabColor="#38bdf8"
+        badgeBg={COLORS.royalBg}
         badgeText={COLORS.blue}
-        icon={<IconFileText size={38} color={COLORS.blue} />}
+        icon={<IconFileText size={34} color={COLORS.blue} />}
         startFrame={88}
-        finalRotate={-2.8}
-        finalX={-12}
-        finalY={440}
+        finalRotate={-2.2}
+        finalX={-10}
+        finalY={340}
         zIndex={3}
       />
 
-      {/* 3 Floating White Popups synced to script beats */}
-      <div style={{ position: "absolute", left: 56, top: 1410, zIndex: 10 }}>
+      {/* 3 Floating White Popups — strictly above y = 1320px! */}
+      <div style={{ position: "absolute", left: 56, top: 1015, zIndex: 10 }}>
         <PillPopup
-          icon={<IconCalendarX size={26} color={COLORS.red} />}
+          icon={<IconCalendarX size={24} color={COLORS.red} />}
           iconBg={COLORS.redBg}
           text="Attendance ek copy mein"
           startFrame={26}
-          tiltDeg={-2.5}
+          tiltDeg={-2.2}
         />
       </div>
 
-      <div style={{ position: "absolute", right: 56, top: 1515, zIndex: 10 }}>
+      <div style={{ position: "absolute", right: 56, top: 1105, zIndex: 10 }}>
         <PillPopup
-          icon={<IconRupee size={26} color={COLORS.amber} />}
+          icon={<IconRupee size={24} color={COLORS.amber} />}
           iconBg={COLORS.amberBg}
           text="Fees doosri mein"
           startFrame={60}
-          tiltDeg={2.8}
+          tiltDeg={2.4}
         />
       </div>
 
-      <div style={{ position: "absolute", left: 84, top: 1605, zIndex: 10 }}>
+      <div style={{ position: "absolute", left: 86, top: 1195, zIndex: 10 }}>
         <PillPopup
-          icon={<IconFileText size={26} color={COLORS.blue} />}
-          iconBg={COLORS.blueBg}
+          icon={<IconFileText size={24} color={COLORS.blue} />}
+          iconBg={COLORS.royalBg}
           text="Result teesri file mein"
           startFrame={96}
-          tiltDeg={-1.8}
+          tiltDeg={-1.6}
         />
       </div>
     </AbsoluteFill>

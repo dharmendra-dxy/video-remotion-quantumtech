@@ -12,12 +12,13 @@ type LimeThreadProps = {
   readonly opacity?: number;
 };
 
+/** Signature flowing glowing sky-blue ribbon line with leading node */
 export const LimeThread: React.FC<LimeThreadProps> = ({
   path,
   startFrame = 0,
   endFrame = 38,
   strokeWidth = 6,
-  color = COLORS.lime,
+  color = COLORS.sky,
   dotEnd,
   opacity = 1,
 }) => {
@@ -48,7 +49,7 @@ export const LimeThread: React.FC<LimeThreadProps> = ({
       }}
     >
       <defs>
-        <filter id="lime-glow" x="-30%" y="-30%" width="160%" height="160%">
+        <filter id="sky-glow" x="-30%" y="-30%" width="160%" height="160%">
           <feGaussianBlur stdDeviation="8" result="blur" />
           <feMerge>
             <feMergeNode in="blur" />
@@ -71,7 +72,7 @@ export const LimeThread: React.FC<LimeThreadProps> = ({
         opacity={0.22}
       />
 
-      {/* Crisp neon line */}
+      {/* Crisp neon sky-blue line */}
       <path
         d={path}
         fill="none"
@@ -82,7 +83,7 @@ export const LimeThread: React.FC<LimeThreadProps> = ({
         pathLength={100}
         strokeDasharray="100"
         strokeDashoffset={100 - progress * 100}
-        filter="url(#lime-glow)"
+        filter="url(#sky-glow)"
       />
 
       {/* Signature glowing endpoint node */}

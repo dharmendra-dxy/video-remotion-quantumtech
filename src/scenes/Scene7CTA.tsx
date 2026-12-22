@@ -1,15 +1,17 @@
 import React from "react";
 import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { Backdrop } from "../components/Backdrop";
-import { BrandMark, IconMessageCircle, IconSend } from "../components/Icons";
+import { BrandLogo, IconMessageCircle, IconSend } from "../components/Icons";
 import { LimeThread } from "../components/LimeThread";
 import { WavyUnderline } from "../components/Popups";
-import { COLORS, EASE_OUT, FONT_FAMILY, SHADOW, SPRING_POP } from "../design";
+import { EASE_OUT, FONT_FAMILY, SHADOW, SPRING_POP } from "../design";
+import { useTheme } from "../theme";
 
 const COMMENT_WORD = "SCHOOL";
 
 export const Scene7CTA: React.FC = () => {
   const frame = useCurrentFrame();
+  const palette = useTheme();
 
   const ctaPulse = 1 + 0.035 * Math.sin(frame / 7);
   const typedCount = Math.floor(
@@ -22,32 +24,26 @@ export const Scene7CTA: React.FC = () => {
 
   return (
     <AbsoluteFill style={{ fontFamily: FONT_FAMILY }}>
-      <Backdrop
-        theme="light"
-        glowX="50%"
-        glowY="70%"
-        glowColor="rgba(150, 242, 61, 0.34)"
-        glowIntensity={1.25}
-      />
+      <Backdrop theme="light" glowX="50%" glowY="68%" />
 
-      {/* Signature flowing green bottom thread above leaders */}
+      {/* Signature flowing blue ribbon wave separating text safe zone from heroes */}
       <LimeThread
-        path="M -20 960 C 160 920, 380 990, 560 945 C 740 900, 920 955, 1100 920"
+        path="M -20 915 C 160 880, 380 945, 560 905 C 740 865, 920 915, 1100 885"
         startFrame={6}
         endFrame={44}
         strokeWidth={4.5}
-        color="#23a529"
-        opacity={0.45}
+        color={palette.lightThread}
+        opacity={0.42}
       />
 
-      {/* 3D School Leaders Hero Image anchored cleanly at bottom */}
+      {/* 3D School Leaders Hero Image anchored cleanly in bottom half */}
       <div
         style={{
           position: "absolute",
           left: 0,
           right: 0,
           bottom: 0,
-          height: 980,
+          height: 1000,
           display: "flex",
           justifyContent: "center",
           alignItems: "flex-end",
@@ -61,45 +57,45 @@ export const Scene7CTA: React.FC = () => {
             easing: EASE_OUT,
           })}px`,
           WebkitMaskImage:
-            "linear-gradient(to bottom, transparent 0%, black 18%, black 96%, transparent 100%)",
+            "linear-gradient(to bottom, transparent 0%, black 18%, black 97%, transparent 100%)",
           maskImage:
-            "linear-gradient(to bottom, transparent 0%, black 18%, black 96%, transparent 100%)",
+            "linear-gradient(to bottom, transparent 0%, black 18%, black 97%, transparent 100%)",
         }}
       >
         <Img
-          src={staticFile("school-leaders.jpg")}
+          src={staticFile("school-leaders-blue.jpg")}
           style={{
             width: "100%",
             height: "100%",
             objectFit: "cover",
-            objectPosition: "center 18%",
+            objectPosition: "center 16%",
           }}
         />
       </div>
 
-      {/* Top safe-area Brand + Headline + CTA block (mirrors Truetym f_146s.png!) */}
+      {/* Top safe-area Brand + Headline + CTA block */}
       <div
         style={{
           position: "absolute",
-          top: 118,
+          top: 106,
           left: 72,
           right: 72,
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
           textAlign: "center",
-          gap: 26,
+          gap: 22,
         }}
       >
-        {/* Dark forest brand pill */}
+        {/* QuantumTech Digital Brand Pill with real logo */}
         <div
           style={{
             display: "inline-flex",
             alignItems: "center",
             gap: 14,
-            background: COLORS.greenDark,
-            padding: "16px 34px",
-            borderRadius: 24,
+            background: palette.brandPillBg,
+            padding: "12px 30px 12px 14px",
+            borderRadius: 999,
             boxShadow: SHADOW.pill,
             opacity: interpolate(frame, [0, 14], [0, 1], {
               extrapolateLeft: "clamp",
@@ -113,27 +109,27 @@ export const Scene7CTA: React.FC = () => {
             }),
           }}
         >
-          <BrandMark size={38} dark />
+          <BrandLogo size={54} radius={999} />
           <span
             style={{
-              fontSize: 38,
+              fontSize: 32,
               fontWeight: 800,
               color: "#ffffff",
               letterSpacing: "-0.02em",
             }}
           >
-            school<span style={{ color: COLORS.lime }}>OS</span>
+            Quantum<span style={{ color: palette.brandPillAccent }}>Tech</span> Digital
           </span>
         </div>
 
         {/* Headline */}
         <div
           style={{
-            fontSize: 82,
+            fontSize: 78,
             fontWeight: 800,
             lineHeight: 1.07,
             letterSpacing: "-0.035em",
-            color: COLORS.lightText,
+            color: palette.lightText,
             opacity: interpolate(frame, [4, 18], [0, 1], {
               extrapolateLeft: "clamp",
               extrapolateRight: "clamp",
@@ -147,10 +143,21 @@ export const Scene7CTA: React.FC = () => {
         >
           Apne school ke liye
           <br />
-          <span style={{ color: COLORS.green, position: "relative", display: "inline-block" }}>
+          <span
+            style={{
+              color: palette.lightAccentText,
+              position: "relative",
+              display: "inline-block",
+            }}
+          >
             Free Demo
-            <div style={{ position: "absolute", left: 0, right: 0, bottom: -10 }}>
-              <WavyUnderline color={COLORS.green} startFrame={16} duration={18} strokeWidth={9} />
+            <div style={{ position: "absolute", left: 0, right: 0, bottom: -8 }}>
+              <WavyUnderline
+                color={palette.lightUnderline}
+                startFrame={16}
+                duration={18}
+                strokeWidth={9}
+              />
             </div>
           </span>{" "}
           chahiye?
@@ -159,11 +166,10 @@ export const Scene7CTA: React.FC = () => {
         {/* Subtitle */}
         <div
           style={{
-            fontSize: 33,
+            fontSize: 30,
             fontWeight: 600,
-            color: COLORS.lightSubtext,
-            lineHeight: 1.32,
-            marginTop: 6,
+            color: palette.lightSubtext,
+            lineHeight: 1.3,
             opacity: interpolate(frame, [16, 32], [0, 1], {
               extrapolateLeft: "clamp",
               extrapolateRight: "clamp",
@@ -173,47 +179,48 @@ export const Scene7CTA: React.FC = () => {
           Register → One dashboard · Free demo
         </div>
 
-        {/* Signature Lime CTA Pill Button (matches Truetym f_146s.png!) */}
+        {/* CTA Pill Button */}
         <div
           style={{
-            marginTop: 12,
-            background: COLORS.lime,
-            color: COLORS.darkBgDeep,
-            padding: "28px 58px",
+            marginTop: 6,
+            background: palette.ctaPillBg,
+            color: palette.ctaPillText,
+            padding: "24px 54px",
             borderRadius: 999,
-            fontSize: 48,
+            fontSize: 44,
             fontWeight: 800,
             letterSpacing: "-0.02em",
-            boxShadow: "0 20px 54px rgba(150, 242, 61, 0.55), 0 4px 14px rgba(10,35,18,0.12)",
+            boxShadow: palette.ctaPillShadow,
             display: "inline-flex",
             alignItems: "center",
-            gap: 18,
-            scale: interpolate(frame, [20, 38], [0.72, 1], {
-              extrapolateLeft: "clamp",
-              extrapolateRight: "clamp",
-              easing: SPRING_POP,
-              output: "perceptual-scale",
-            }) * ctaPulse,
+            gap: 16,
+            scale:
+              interpolate(frame, [20, 38], [0.72, 1], {
+                extrapolateLeft: "clamp",
+                extrapolateRight: "clamp",
+                easing: SPRING_POP,
+                output: "perceptual-scale",
+              }) * ctaPulse,
             opacity: interpolate(frame, [20, 30], [0, 1], {
               extrapolateLeft: "clamp",
               extrapolateRight: "clamp",
             }),
           }}
         >
-          <IconMessageCircle size={42} color={COLORS.darkBgDeep} strokeWidth={2.6} />
+          <IconMessageCircle size={38} color={palette.ctaPillText} strokeWidth={2.6} />
           Comment “SCHOOL”
         </div>
 
         {/* Animated Instagram-style Comment Input Box */}
         <div
           style={{
-            marginTop: 16,
-            width: 760,
+            marginTop: 6,
+            width: 740,
             background: "#ffffff",
             borderRadius: 999,
-            padding: "16px 18px 16px 34px",
+            padding: "14px 16px 14px 32px",
             boxShadow: SHADOW.card,
-            border: `2.5px solid rgba(24,136,30,0.22)`,
+            border: `2.5px solid rgba(59,130,246,0.28)`,
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
@@ -221,7 +228,7 @@ export const Scene7CTA: React.FC = () => {
               extrapolateLeft: "clamp",
               extrapolateRight: "clamp",
             }),
-            translate: `0px ${interpolate(frame, [32, 46], [28, 0], {
+            translate: `0px ${interpolate(frame, [32, 46], [24, 0], {
               extrapolateLeft: "clamp",
               extrapolateRight: "clamp",
               easing: EASE_OUT,
@@ -230,9 +237,9 @@ export const Scene7CTA: React.FC = () => {
         >
           <div
             style={{
-              fontSize: 38,
+              fontSize: 34,
               fontWeight: 800,
-              color: typedWord.length > 0 ? COLORS.greenDark : "#8ea093",
+              color: typedWord.length > 0 ? palette.brandPillBg : "#94a3b8",
               letterSpacing: "0.06em",
               display: "flex",
               alignItems: "center",
@@ -243,8 +250,8 @@ export const Scene7CTA: React.FC = () => {
               <span
                 style={{
                   width: 4,
-                  height: 38,
-                  background: COLORS.green,
+                  height: 34,
+                  background: palette.lightUnderline,
                   marginLeft: 6,
                   borderRadius: 3,
                 }}
@@ -254,10 +261,10 @@ export const Scene7CTA: React.FC = () => {
 
           <div
             style={{
-              width: 66,
-              height: 66,
+              width: 60,
+              height: 60,
               borderRadius: 999,
-              background: typedCount === COMMENT_WORD.length ? COLORS.greenDark : "#e2ece0",
+              background: typedCount === COMMENT_WORD.length ? palette.brandPillBg : "#e2eef9",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -271,8 +278,8 @@ export const Scene7CTA: React.FC = () => {
             }}
           >
             <IconSend
-              size={28}
-              color={typedCount === COMMENT_WORD.length ? COLORS.lime : "#75897b"}
+              size={26}
+              color={typedCount === COMMENT_WORD.length ? palette.brandPillAccent : "#758da8"}
             />
           </div>
         </div>
@@ -280,9 +287,9 @@ export const Scene7CTA: React.FC = () => {
         {/* Contact reassurance line */}
         <div
           style={{
-            fontSize: 30,
+            fontSize: 28,
             fontWeight: 700,
-            color: COLORS.greenDark,
+            color: palette.brandPillBg,
             opacity: interpolate(frame, [50, 68], [0, 1], {
               extrapolateLeft: "clamp",
               extrapolateRight: "clamp",

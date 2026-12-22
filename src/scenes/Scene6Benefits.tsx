@@ -5,6 +5,7 @@ import { IconLayers, IconShieldCheck, IconZap } from "../components/Icons";
 import { LimeThread } from "../components/LimeThread";
 import { TopBadge, WavyUnderline } from "../components/Popups";
 import { COLORS, EASE_OUT, FONT_FAMILY, SHADOW, SPRING_POP } from "../design";
+import { useTheme } from "../theme";
 
 const ITEMS = [
   {
@@ -33,45 +34,41 @@ const ITEMS = [
 
 export const Scene6Benefits: React.FC = () => {
   const frame = useCurrentFrame();
+  const palette = useTheme();
 
   return (
     <AbsoluteFill style={{ fontFamily: FONT_FAMILY }}>
-      <Backdrop
-        theme="dark"
-        glowX="50%"
-        glowY="68%"
-        glowColor="rgba(150, 242, 61, 0.30)"
-        glowIntensity={1.25}
-      />
+      <Backdrop theme="dark" glowX="50%" glowY="56%" />
 
-      {/* Glowing lime thread sweeping behind cards */}
+      {/* Glowing thread sweeping through bottom visual zone */}
       <LimeThread
-        path="M -30 1620 C 190 1500, 360 1710, 620 1540 C 820 1410, 940 1200, 1080 1050"
+        path="M -30 1620 C 200 1480, 380 1710, 650 1530 C 840 1400, 960 1240, 1080 1120"
         startFrame={6}
         endFrame={64}
         strokeWidth={6}
+        color={palette.heroThread}
       />
 
       {/* Header */}
       <div
         style={{
           position: "absolute",
-          top: 138,
+          top: 118,
           left: 72,
           right: 72,
           display: "flex",
           flexDirection: "column",
           alignItems: "flex-start",
-          gap: 24,
+          gap: 20,
         }}
       >
         <TopBadge text="Smart School Upgrade" dark startFrame={0} />
 
         <div
           style={{
-            fontSize: 88,
+            fontSize: 84,
             fontWeight: 800,
-            color: "#ffffff",
+            color: palette.heroText,
             lineHeight: 1.06,
             letterSpacing: "-0.035em",
             opacity: interpolate(frame, [2, 16], [0, 1], {
@@ -82,25 +79,36 @@ export const Scene6Benefits: React.FC = () => {
         >
           Ab kaam hoga
           <br />
-          <span style={{ color: COLORS.lime, position: "relative", display: "inline-block" }}>
+          <span
+            style={{
+              color: palette.heroAccentText,
+              position: "relative",
+              display: "inline-block",
+            }}
+          >
             smooth & fast.
-            <div style={{ position: "absolute", left: 0, right: 0, bottom: -10 }}>
-              <WavyUnderline color={COLORS.lime} startFrame={16} duration={18} strokeWidth={8} />
+            <div style={{ position: "absolute", left: 0, right: 0, bottom: -8 }}>
+              <WavyUnderline
+                color={palette.heroUnderline}
+                startFrame={16}
+                duration={18}
+                strokeWidth={8}
+              />
             </div>
           </span>
         </div>
       </div>
 
-      {/* 3 Punchy Stacked Benefit Cards */}
+      {/* 3 Punchy Stacked Benefit Cards (strictly inside y=435..1095) */}
       <div
         style={{
           position: "absolute",
-          left: 64,
-          right: 64,
-          top: 560,
+          left: 60,
+          right: 60,
+          top: 435,
           display: "flex",
           flexDirection: "column",
-          gap: 34,
+          gap: 26,
         }}
       >
         {ITEMS.map((item) => {
@@ -110,15 +118,14 @@ export const Scene6Benefits: React.FC = () => {
             <div
               key={item.num}
               style={{
-                background: isHighlight ? COLORS.lime : "rgba(255, 255, 255, 0.96)",
-                borderRadius: 34,
-                padding: "42px 38px",
-                boxShadow: isHighlight
-                  ? "0 24px 70px rgba(150, 242, 61, 0.35), 0 4px 16px rgba(0,0,0,0.22)"
-                  : SHADOW.cardDark,
+                background: isHighlight ? palette.heroCardHighlightBg : "#ffffff",
+                borderRadius: 30,
+                padding: "34px 34px",
+                boxShadow: SHADOW.card,
+                border: isHighlight ? "none" : `1.5px solid ${palette.heroCardBorder}`,
                 display: "flex",
                 alignItems: "center",
-                gap: 28,
+                gap: 26,
                 position: "relative",
                 overflow: "hidden",
                 opacity: interpolate(frame, [item.delay, item.delay + 12], [0, 1], {
@@ -138,25 +145,24 @@ export const Scene6Benefits: React.FC = () => {
                 })}px 0px`,
               }}
             >
-              {/* Accent left pill bar */}
               <div
                 style={{
                   position: "absolute",
                   left: 0,
-                  top: 26,
-                  bottom: 26,
+                  top: 22,
+                  bottom: 22,
                   width: 10,
                   borderRadius: "0 10px 10px 0",
-                  background: isHighlight ? COLORS.darkBgDeep : COLORS.lime,
+                  background: isHighlight ? "#38bdf8" : palette.lightUnderline,
                 }}
               />
 
               <div
                 style={{
-                  width: 96,
-                  height: 96,
-                  borderRadius: 28,
-                  background: isHighlight ? COLORS.darkBgDeep : COLORS.greenBg,
+                  width: 86,
+                  height: 86,
+                  borderRadius: 24,
+                  background: isHighlight ? palette.heroCardHighlightIconBg : COLORS.iceBg,
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
@@ -164,18 +170,18 @@ export const Scene6Benefits: React.FC = () => {
                 }}
               >
                 <Icon
-                  size={48}
-                  color={isHighlight ? COLORS.lime : COLORS.greenDark}
+                  size={42}
+                  color={isHighlight ? palette.heroCardHighlightIconColor : palette.lightAccentText}
                   strokeWidth={2.4}
                 />
               </div>
 
-              <div style={{ display: "flex", flexDirection: "column", gap: 6, flex: 1 }}>
+              <div style={{ display: "flex", flexDirection: "column", gap: 4, flex: 1 }}>
                 <div
                   style={{
-                    fontSize: 56,
+                    fontSize: 52,
                     fontWeight: 800,
-                    color: COLORS.darkBgDeep,
+                    color: isHighlight ? palette.heroCardHighlightText : "#0f172a",
                     letterSpacing: "-0.03em",
                     lineHeight: 1.08,
                   }}
@@ -184,9 +190,9 @@ export const Scene6Benefits: React.FC = () => {
                 </div>
                 <div
                   style={{
-                    fontSize: 28,
+                    fontSize: 25,
                     fontWeight: 600,
-                    color: isHighlight ? "rgba(9, 31, 17, 0.8)" : COLORS.lightSubtext,
+                    color: isHighlight ? "rgba(219, 234, 254, 0.88)" : "#475569",
                   }}
                 >
                   {item.subtitle}
@@ -195,9 +201,9 @@ export const Scene6Benefits: React.FC = () => {
 
               <div
                 style={{
-                  fontSize: 38,
+                  fontSize: 34,
                   fontWeight: 800,
-                  color: isHighlight ? "rgba(9, 31, 17, 0.25)" : "rgba(16, 47, 27, 0.14)",
+                  color: isHighlight ? "rgba(255, 255, 255, 0.28)" : "rgba(15, 23, 42, 0.14)",
                 }}
               >
                 {item.num}
@@ -207,13 +213,13 @@ export const Scene6Benefits: React.FC = () => {
         })}
       </div>
 
-      {/* Bottom tagline */}
+      {/* Tagline — strictly above y = 1320px */}
       <div
         style={{
           position: "absolute",
           left: 0,
           right: 0,
-          bottom: 148,
+          top: 1155,
           display: "flex",
           justifyContent: "center",
           opacity: interpolate(frame, [74, 92], [0, 1], {
@@ -226,11 +232,11 @@ export const Scene6Benefits: React.FC = () => {
           style={{
             fontSize: 34,
             fontWeight: 700,
-            color: "#ffffff",
+            color: palette.heroText,
             letterSpacing: "-0.01em",
           }}
         >
-          Register → <span style={{ color: COLORS.lime }}>One Dashboard</span>
+          Register → <span style={{ color: palette.heroAccentText }}>One Dashboard</span>
         </div>
       </div>
     </AbsoluteFill>

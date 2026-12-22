@@ -4,22 +4,25 @@ import { Backdrop } from "../components/Backdrop";
 import { IconAlertCircle, IconCalendarX, IconLayers } from "../components/Icons";
 import { LimeThread } from "../components/LimeThread";
 import { MarkerHighlight, PillPopup, TopBadge, WavyUnderline } from "../components/Popups";
-import { COLORS, EASE_OUT, FONT_FAMILY, SPRING_POP } from "../design";
+import { COLORS, EASE_OUT, FONT_FAMILY, SHADOW, SPRING_POP } from "../design";
+import { useTheme } from "../theme";
 
 export const Scene1Hook: React.FC = () => {
   const frame = useCurrentFrame();
+  const palette = useTheme();
+  const isFramed = palette.heroImageSurface === "framed-card";
 
   const imgOpacity = interpolate(frame, [4, 24], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
 
-  const imgScale = interpolate(frame, [0, 140], [1.0, 1.07], {
+  const imgScale = interpolate(frame, [0, 140], [1.0, 1.06], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
 
-  const imgY = interpolate(frame, [0, 26], [60, 0], {
+  const imgY = interpolate(frame, [0, 26], [56, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: EASE_OUT,
@@ -30,74 +33,78 @@ export const Scene1Hook: React.FC = () => {
       <Backdrop
         theme="dark"
         glowX="52%"
-        glowY="66%"
-        glowColor="rgba(150, 242, 61, 0.24)"
-        glowIntensity={1.15}
+        glowY="64%"
       />
 
-      {/* Signature flowing lime thread curving from bottom-left behind the stack */}
+      {/* Signature flowing thread */}
       <LimeThread
-        path="M -20 1560 C 140 1510, 210 1320, 170 1120 C 130 920, 320 790, 560 760 C 780 735, 920 820, 960 980"
+        path="M -20 1560 C 140 1480, 210 1280, 170 1080 C 130 880, 330 740, 560 720 C 780 700, 920 790, 960 950"
         startFrame={6}
         endFrame={52}
         strokeWidth={6}
-        dotEnd={{ x: 960, y: 980 }}
+        color={palette.heroThread}
+        dotEnd={{ x: 960, y: 950 }}
       />
 
-      {/* 3D Stacked Registers Hero Image (seamlessly feathered into dark forest canvas) */}
+      {/* 3D Light-BG Stacked Registers Hero Image */}
       <div
         style={{
           position: "absolute",
-          left: 40,
-          right: 40,
-          bottom: 40,
-          height: 1120,
+          left: isFramed ? 88 : 20,
+          right: isFramed ? 88 : 20,
+          bottom: isFramed ? 84 : 0,
+          height: isFramed ? 1100 : 1190,
+          borderRadius: isFramed ? 44 : 0,
+          overflow: isFramed ? "hidden" : "visible",
+          boxShadow: isFramed ? SHADOW.cardDark : "none",
+          border: isFramed ? "3px solid rgba(255,255,255,0.45)" : "none",
           display: "flex",
           justifyContent: "center",
           alignItems: "flex-end",
           opacity: imgOpacity,
           translate: `0px ${imgY}px`,
-          WebkitMaskImage:
-            "linear-gradient(to bottom, transparent 0%, black 18%, black 88%, transparent 100%), linear-gradient(to right, transparent 0%, black 14%, black 86%, transparent 100%)",
-          WebkitMaskComposite: "source-in",
-          maskImage:
-            "linear-gradient(to bottom, transparent 0%, black 18%, black 88%, transparent 100%)",
+          ...(isFramed
+            ? {}
+            : {
+                WebkitMaskImage:
+                  "linear-gradient(to bottom, transparent 0%, black 10%, black 96%, transparent 100%)",
+                maskImage:
+                  "linear-gradient(to bottom, transparent 0%, black 10%, black 96%, transparent 100%)",
+              }),
         }}
       >
         <Img
-          src={staticFile("registers-stack.jpg")}
+          src={staticFile("registers-stack-light.jpg")}
           style={{
             width: "100%",
             height: "100%",
             objectFit: "cover",
             objectPosition: "center bottom",
             scale: imgScale,
-            borderRadius: 40,
           }}
         />
       </div>
 
-      {/* Top safe-area content */}
+      {/* Top safe-area content (strictly above y = 1320px) */}
       <div
         style={{
           position: "absolute",
-          top: 128,
+          top: 116,
           left: 72,
           right: 72,
           display: "flex",
           flexDirection: "column",
           alignItems: "flex-start",
-          gap: 28,
+          gap: 24,
         }}
       >
         <TopBadge text="Register → One dashboard · Free demo" dark startFrame={0} />
 
-        {/* Hook Headline */}
         <div
           style={{
             display: "flex",
             flexDirection: "column",
-            gap: 10,
+            gap: 8,
             opacity: interpolate(frame, [4, 18], [0, 1], {
               extrapolateLeft: "clamp",
               extrapolateRight: "clamp",
@@ -111,18 +118,29 @@ export const Scene1Hook: React.FC = () => {
         >
           <div
             style={{
-              fontSize: 94,
+              fontSize: 92,
               fontWeight: 800,
               lineHeight: 1.04,
               letterSpacing: "-0.035em",
-              color: "#ffffff",
+              color: palette.heroText,
             }}
           >
             School{" "}
-            <span style={{ color: COLORS.lime, position: "relative", display: "inline-block" }}>
+            <span
+              style={{
+                color: palette.heroAccentText,
+                position: "relative",
+                display: "inline-block",
+              }}
+            >
               2027
-              <div style={{ position: "absolute", left: 0, right: 0, bottom: -10 }}>
-                <WavyUnderline color={COLORS.lime} startFrame={18} duration={18} strokeWidth={9} />
+              <div style={{ position: "absolute", left: 0, right: 0, bottom: -8 }}>
+                <WavyUnderline
+                  color={palette.heroUnderline}
+                  startFrame={18}
+                  duration={18}
+                  strokeWidth={9}
+                />
               </div>
             </span>{" "}
             mein,
@@ -130,17 +148,17 @@ export const Scene1Hook: React.FC = () => {
 
           <div
             style={{
-              fontSize: 92,
+              fontSize: 90,
               fontWeight: 800,
               lineHeight: 1.08,
               letterSpacing: "-0.035em",
-              color: "#ffffff",
+              color: palette.heroText,
               marginTop: 8,
             }}
           >
             register{" "}
             <MarkerHighlight
-              color="#dc3545"
+              color="#ef4444"
               textColor="#ffffff"
               startFrame={34}
               duration={16}
@@ -153,13 +171,12 @@ export const Scene1Hook: React.FC = () => {
           </div>
         </div>
 
-        {/* Subtitle */}
         <div
           style={{
-            fontSize: 36,
+            fontSize: 34,
             fontWeight: 500,
-            color: COLORS.darkSubtext,
-            lineHeight: 1.35,
+            color: palette.heroSubtext,
+            lineHeight: 1.32,
             maxWidth: 820,
             opacity: interpolate(frame, [26, 44], [0, 1], {
               extrapolateLeft: "clamp",
@@ -176,10 +193,10 @@ export const Scene1Hook: React.FC = () => {
         </div>
       </div>
 
-      {/* Floating tilted white pill popups matching Truetym style */}
-      <div style={{ position: "absolute", left: 64, top: 820 }}>
+      {/* Floating tilted white pill popups (all strictly above y = 1320px!) */}
+      <div style={{ position: "absolute", left: 56, top: 750 }}>
         <PillPopup
-          icon={<IconCalendarX size={26} color={COLORS.red} />}
+          icon={<IconCalendarX size={24} color={COLORS.red} />}
           iconBg={COLORS.redBg}
           text="Still on paper?"
           startFrame={42}
@@ -187,9 +204,9 @@ export const Scene1Hook: React.FC = () => {
         />
       </div>
 
-      <div style={{ position: "absolute", right: 56, top: 1090 }}>
+      <div style={{ position: "absolute", right: 56, top: 965 }}>
         <PillPopup
-          icon={<IconAlertCircle size={26} color={COLORS.amber} />}
+          icon={<IconAlertCircle size={24} color={COLORS.amber} />}
           iconBg={COLORS.amberBg}
           text="Manual entry"
           startFrame={60}
@@ -197,19 +214,19 @@ export const Scene1Hook: React.FC = () => {
         />
       </div>
 
-      {/* Bottom accent pill stamp */}
+      {/* Accent pill stamp — strictly inside top 70% zone */}
       <div
         style={{
           position: "absolute",
-          left: 72,
-          bottom: 132,
+          left: 68,
+          top: 1150,
           display: "inline-flex",
           alignItems: "center",
-          gap: 14,
-          background: "rgba(16, 47, 27, 0.82)",
-          border: "1.5px solid rgba(150, 242, 61, 0.35)",
+          gap: 12,
+          background: palette.heroStampBg,
+          border: `1.5px solid ${palette.heroStampBorder}`,
           borderRadius: 20,
-          padding: "16px 26px",
+          padding: "14px 24px",
           backdropFilter: "blur(8px)",
           opacity: interpolate(frame, [72, 88], [0, 1], {
             extrapolateLeft: "clamp",
@@ -223,10 +240,9 @@ export const Scene1Hook: React.FC = () => {
           }),
         }}
       >
-        <IconLayers size={28} color={COLORS.lime} />
-        <span style={{ fontSize: 28, fontWeight: 700, color: "#ffffff" }}>
-          Register vs{" "}
-          <span style={{ color: COLORS.lime }}>Smart Software</span>
+        <IconLayers size={26} color={palette.heroStampAccent} />
+        <span style={{ fontSize: 26, fontWeight: 700, color: palette.heroStampText }}>
+          Register vs <span style={{ color: palette.heroStampAccent }}>Smart Software</span>
         </span>
       </div>
     </AbsoluteFill>

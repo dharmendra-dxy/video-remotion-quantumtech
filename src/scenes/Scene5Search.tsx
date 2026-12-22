@@ -12,13 +12,14 @@ import {
 import { LimeThread } from "../components/LimeThread";
 import { MarkerHighlight, PillPopup, TopBadge } from "../components/Popups";
 import { COLORS, EASE_OUT, FONT_FAMILY, SHADOW, SPRING_POP } from "../design";
+import { useTheme } from "../theme";
 
 const FULL_NAME = "Aarav Sharma";
 
 export const Scene5Search: React.FC = () => {
   const frame = useCurrentFrame();
+  const palette = useTheme();
 
-  // Animated typewriter typing into search bar
   const typedCount = Math.floor(
     interpolate(frame, [20, 62], [0, FULL_NAME.length], {
       extrapolateLeft: "clamp",
@@ -28,86 +29,80 @@ export const Scene5Search: React.FC = () => {
   const typedText = FULL_NAME.slice(0, typedCount);
   const cursorVisible = frame >= 18 && frame < 72 && Math.floor(frame / 8) % 2 === 0;
 
-  // Profile card springs open right after search finishes typing
   const cardOpenFrame = 66;
-  const ringScale = 1 + 0.08 * Math.sin(frame / 9);
+  const ringScale = 1 + 0.06 * Math.sin(frame / 9);
 
   return (
     <AbsoluteFill style={{ fontFamily: FONT_FAMILY }}>
-      <Backdrop
-        theme="light"
-        glowX="50%"
-        glowY="52%"
-        glowColor="rgba(150, 242, 61, 0.36)"
-        glowIntensity={1.25}
-      />
+      <Backdrop theme="light" glowX="50%" glowY="48%" />
 
-      {/* Signature lime-green flowing thread leading into profile card */}
+      {/* Signature flowing thread across bottom visual zone */}
       <LimeThread
-        path="M -20 1580 C 160 1510, 290 1440, 440 1490 C 660 1560, 880 1440, 1020 1300"
+        path="M -20 1580 C 180 1470, 320 1620, 560 1460 C 760 1330, 920 1440, 1040 1350"
         startFrame={8}
         endFrame={58}
         strokeWidth={6}
-        color="#23a529"
-        dotEnd={{ x: 1020, y: 1300 }}
+        color={palette.lightThread}
+        dotEnd={{ x: 1040, y: 1350 }}
       />
 
       {/* Header */}
       <div
         style={{
           position: "absolute",
-          top: 124,
+          top: 108,
           left: 72,
           right: 72,
           display: "flex",
           flexDirection: "column",
           alignItems: "flex-start",
-          gap: 22,
+          gap: 18,
         }}
       >
         <TopBadge text="Instant Student Search" dark={false} startFrame={0} />
 
         <div
           style={{
-            fontSize: 82,
+            fontSize: 72,
             fontWeight: 800,
-            lineHeight: 1.08,
+            lineHeight: 1.09,
             letterSpacing: "-0.035em",
-            color: COLORS.lightText,
+            color: palette.lightText,
             opacity: interpolate(frame, [2, 16], [0, 1], {
               extrapolateLeft: "clamp",
               extrapolateRight: "clamp",
             }),
-            translate: `0px ${interpolate(frame, [2, 20], [30, 0], {
+            translate: `0px ${interpolate(frame, [2, 20], [28, 0], {
               extrapolateLeft: "clamp",
               extrapolateRight: "clamp",
               easing: EASE_OUT,
             })}px`,
           }}
         >
-          Student ka naam{" "}
+          Naam{" "}
           <MarkerHighlight
-            color={COLORS.lime}
-            textColor={COLORS.darkBgDeep}
+            color={palette.lightHighlightBg}
+            textColor={palette.lightHighlightText}
             startFrame={18}
             duration={16}
-            paddingX={18}
-            radius={18}
+            paddingX={16}
+            radius={16}
           >
-            search,
-          </MarkerHighlight>
+            search
+          </MarkerHighlight>{" "}
+          kijiye,
           <br />
-          aur details saamne.
+          details saamne.
         </div>
       </div>
 
-      {/* Prominent Search Bar with pulsing lime highlight ring */}
+      {/* Prominent Search Bar */}
       <div
         style={{
           position: "absolute",
-          left: 64,
-          right: 64,
-          top: 500,
+          left: 60,
+          right: 60,
+          top: 388,
           opacity: interpolate(frame, [10, 22], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
@@ -120,13 +115,12 @@ export const Scene5Search: React.FC = () => {
           }),
         }}
       >
-        {/* Outer soft lime halo */}
         <div
           style={{
             position: "absolute",
             inset: -10,
             borderRadius: 999,
-            background: "rgba(150, 242, 61, 0.22)",
+            background: palette.searchRingColor,
             scale: frame >= 18 && frame <= 78 ? ringScale : 1,
             opacity: frame >= 18 && frame <= 95 ? 1 : 0.45,
           }}
@@ -137,35 +131,35 @@ export const Scene5Search: React.FC = () => {
             position: "relative",
             background: "#ffffff",
             borderRadius: 999,
-            padding: "22px 26px 22px 32px",
+            padding: "16px 20px 16px 24px",
             boxShadow: SHADOW.card,
-            border: `3.5px solid ${frame >= 20 ? COLORS.green : "rgba(16,47,27,0.12)"}`,
+            border: `3.5px solid ${frame >= 20 ? palette.searchBorderActive : "rgba(15,23,42,0.12)"}`,
             display: "flex",
             alignItems: "center",
-            gap: 20,
+            gap: 18,
           }}
         >
           <div
             style={{
-              width: 62,
-              height: 62,
+              width: 56,
+              height: 56,
               borderRadius: 999,
-              background: COLORS.greenDark,
+              background: palette.searchIconBg,
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
               flexShrink: 0,
             }}
           >
-            <IconSearch size={30} color={COLORS.lime} strokeWidth={2.8} />
+            <IconSearch size={28} color={palette.searchIconColor} strokeWidth={2.8} />
           </div>
 
           <div
             style={{
               flex: 1,
-              fontSize: 40,
+              fontSize: 36,
               fontWeight: 700,
-              color: typedText.length > 0 ? COLORS.lightText : "#94a398",
+              color: typedText.length > 0 ? palette.lightText : "#94a3b8",
               display: "flex",
               alignItems: "center",
               letterSpacing: "-0.02em",
@@ -177,8 +171,8 @@ export const Scene5Search: React.FC = () => {
                 style={{
                   display: "inline-block",
                   width: 4,
-                  height: 44,
-                  background: COLORS.green,
+                  height: 38,
+                  background: palette.searchBorderActive,
                   marginLeft: 4,
                   borderRadius: 4,
                 }}
@@ -188,11 +182,11 @@ export const Scene5Search: React.FC = () => {
 
           <div
             style={{
-              background: COLORS.lime,
-              color: COLORS.darkBgDeep,
-              fontSize: 24,
+              background: palette.searchBtnBg,
+              color: palette.searchBtnText,
+              fontSize: 23,
               fontWeight: 800,
-              padding: "14px 26px",
+              padding: "12px 24px",
               borderRadius: 999,
             }}
           >
@@ -205,17 +199,17 @@ export const Scene5Search: React.FC = () => {
       <div
         style={{
           position: "absolute",
-          left: 64,
-          right: 64,
-          top: 660,
+          left: 60,
+          right: 60,
+          top: 518,
           background: "#ffffff",
-          borderRadius: 36,
-          padding: "42px 38px",
+          borderRadius: 34,
+          padding: "32px 32px",
           boxShadow: SHADOW.card,
-          border: `2px solid rgba(24, 136, 30, 0.14)`,
+          border: `2px solid rgba(59, 130, 246, 0.16)`,
           display: "flex",
           flexDirection: "column",
-          gap: 32,
+          gap: 24,
           opacity: interpolate(frame, [cardOpenFrame, cardOpenFrame + 12], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
@@ -226,28 +220,27 @@ export const Scene5Search: React.FC = () => {
             easing: SPRING_POP,
             output: "perceptual-scale",
           }),
-          translate: `0px ${interpolate(frame, [cardOpenFrame, cardOpenFrame + 24], [55, 0], {
+          translate: `0px ${interpolate(frame, [cardOpenFrame, cardOpenFrame + 24], [46, 0], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
             easing: EASE_OUT,
           })}px`,
         }}
       >
-        {/* Top Row: Avatar + Student Info */}
-        <div style={{ display: "flex", alignItems: "center", gap: 28 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
           <div
             style={{
-              width: 138,
-              height: 138,
+              width: 122,
+              height: 122,
               borderRadius: 999,
               overflow: "hidden",
-              border: `5px solid ${COLORS.lime}`,
-              boxShadow: "0 12px 30px rgba(24,136,30,0.22)",
+              border: `5px solid ${palette.lightUnderline}`,
+              boxShadow: "0 12px 28px rgba(59,130,246,0.24)",
               flexShrink: 0,
             }}
           >
             <Img
-              src={staticFile("student-avatar.jpg")}
+              src={staticFile("student-avatar-blue.jpg")}
               style={{
                 width: "100%",
                 height: "100%",
@@ -256,56 +249,54 @@ export const Scene5Search: React.FC = () => {
             />
           </div>
 
-          <div style={{ display: "flex", flexDirection: "column", gap: 8, flex: 1 }}>
-            <div style={{ fontSize: 48, fontWeight: 800, color: COLORS.lightText, letterSpacing: "-0.025em" }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: 6, flex: 1 }}>
+            <div style={{ fontSize: 44, fontWeight: 800, color: palette.lightText, letterSpacing: "-0.025em" }}>
               Aarav Sharma
             </div>
-            <div style={{ fontSize: 28, fontWeight: 600, color: COLORS.lightSubtext }}>
+            <div style={{ fontSize: 25, fontWeight: 600, color: palette.lightSubtext }}>
               Class 8-A  •  Roll No. #14
             </div>
-            <div style={{ display: "flex", alignItems: "center", gap: 10, marginTop: 4 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 10, marginTop: 2 }}>
               <span
                 style={{
-                  background: COLORS.greenBg,
-                  color: COLORS.green,
+                  background: palette.lightBadgeBg,
+                  color: palette.lightBadgeText,
                   padding: "6px 16px",
                   borderRadius: 999,
-                  fontSize: 21,
+                  fontSize: 20,
                   fontWeight: 800,
                   display: "inline-flex",
                   alignItems: "center",
                   gap: 6,
                 }}
               >
-                <IconCheck size={18} color={COLORS.green} />
+                <IconCheck size={17} color={palette.lightBadgeText} />
                 Active Student
               </span>
             </div>
           </div>
         </div>
 
-        {/* Divider */}
-        <div style={{ height: 2, background: "rgba(16,47,27,0.07)", borderRadius: 2 }} />
+        <div style={{ height: 2, background: "rgba(15,23,42,0.07)", borderRadius: 2 }} />
 
-        {/* 3 Highlighted Detail Tiles popping in sequentially */}
-        <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
           {[
             {
               label: "Attendance",
               value: "96% Present",
               sub: "22 of 23 days this month",
-              bg: COLORS.greenBg,
-              color: COLORS.green,
-              icon: <IconCalendarCheck size={32} color={COLORS.green} />,
+              bg: COLORS.iceBg,
+              color: palette.lightAccentText,
+              icon: <IconCalendarCheck size={28} color={palette.lightAccentText} />,
               delay: 82,
             },
             {
               label: "Fees Status",
               value: "Paid ✓",
               sub: "Q3 Fee ₹14,500 cleared",
-              bg: COLORS.blueBg,
-              color: COLORS.blue,
-              icon: <IconRupee size={32} color={COLORS.blue} />,
+              bg: COLORS.royalBg,
+              color: COLORS.blueDark,
+              icon: <IconRupee size={28} color={COLORS.blueDark} />,
               delay: 98,
             },
             {
@@ -314,7 +305,7 @@ export const Scene5Search: React.FC = () => {
               sub: "Rank #3 in Class 8-A",
               bg: COLORS.amberBg,
               color: COLORS.amber,
-              icon: <IconAward size={32} color={COLORS.amber} />,
+              icon: <IconAward size={28} color={COLORS.amber} />,
               delay: 114,
             },
           ].map((item) => (
@@ -323,11 +314,11 @@ export const Scene5Search: React.FC = () => {
               style={{
                 display: "flex",
                 alignItems: "center",
-                gap: 22,
-                background: "#f8fbf7",
-                border: "1.5px solid rgba(16,47,27,0.07)",
-                borderRadius: 24,
-                padding: "20px 26px",
+                gap: 20,
+                background: "#f8fbff",
+                border: "1.5px solid rgba(15,23,42,0.07)",
+                borderRadius: 22,
+                padding: "16px 22px",
                 opacity: interpolate(frame, [item.delay, item.delay + 12], [0, 1], {
                   extrapolateLeft: "clamp",
                   extrapolateRight: "clamp",
@@ -341,9 +332,9 @@ export const Scene5Search: React.FC = () => {
             >
               <div
                 style={{
-                  width: 68,
-                  height: 68,
-                  borderRadius: 20,
+                  width: 60,
+                  height: 60,
+                  borderRadius: 18,
                   background: item.bg,
                   display: "flex",
                   alignItems: "center",
@@ -354,22 +345,22 @@ export const Scene5Search: React.FC = () => {
                 {item.icon}
               </div>
 
-              <div style={{ display: "flex", flexDirection: "column", gap: 3, flex: 1 }}>
-                <span style={{ fontSize: 22, fontWeight: 600, color: COLORS.lightSubtext }}>
+              <div style={{ display: "flex", flexDirection: "column", gap: 2, flex: 1 }}>
+                <span style={{ fontSize: 21, fontWeight: 700, color: palette.lightText }}>
                   {item.label}
                 </span>
-                <span style={{ fontSize: 21, fontWeight: 500, color: "#6c7f72" }}>
+                <span style={{ fontSize: 19, fontWeight: 500, color: palette.lightSubtext }}>
                   {item.sub}
                 </span>
               </div>
 
               <div
                 style={{
-                  fontSize: 32,
+                  fontSize: 28,
                   fontWeight: 800,
                   color: item.color,
                   background: item.bg,
-                  padding: "10px 22px",
+                  padding: "9px 20px",
                   borderRadius: 999,
                 }}
               >
@@ -380,16 +371,16 @@ export const Scene5Search: React.FC = () => {
         </div>
       </div>
 
-      {/* Floating speed badge popup */}
-      <div style={{ position: "absolute", right: 56, top: 1445 }}>
+      {/* Floating speed badge popup — safely above y = 1320px */}
+      <div style={{ position: "absolute", right: 60, top: 1170 }}>
         <PillPopup
-          icon={<IconZap size={26} color={COLORS.darkBgDeep} />}
-          iconBg={COLORS.lime}
+          icon={<IconZap size={24} color="#0f172a" />}
+          iconBg="#38bdf8"
           text="Found in 0.2s"
           subtext="Zero page flipping"
           startFrame={126}
-          tiltDeg={-2.5}
-          dark
+          tiltDeg={-2.2}
+          dark={palette.speedBadgeDark}
         />
       </div>
     </AbsoluteFill>

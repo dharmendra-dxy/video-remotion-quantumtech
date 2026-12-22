@@ -1,6 +1,7 @@
 import React from "react";
 import { interpolate, useCurrentFrame } from "remotion";
 import { COLORS, EASE_OUT, FONT_FAMILY, SHADOW, SPRING_POP } from "../design";
+import { useTheme } from "../theme";
 
 type PillPopupProps = {
   readonly icon: React.ReactNode;
@@ -24,6 +25,7 @@ export const PillPopup: React.FC<PillPopupProps> = ({
   style,
 }) => {
   const frame = useCurrentFrame();
+  const palette = useTheme();
   const floatY = Math.sin((frame - startFrame) / 16) * 5;
 
   return (
@@ -31,13 +33,13 @@ export const PillPopup: React.FC<PillPopupProps> = ({
       style={{
         display: "inline-flex",
         alignItems: "center",
-        gap: 16,
-        background: dark ? COLORS.greenDark : COLORS.cardWhite,
+        gap: 14,
+        background: dark ? palette.brandPillBg : COLORS.cardWhite,
         border: dark
-          ? "1.5px solid rgba(150, 242, 61, 0.28)"
+          ? "1.5px solid rgba(147, 197, 253, 0.36)"
           : `1.5px solid ${COLORS.cardBorderLight}`,
         borderRadius: 999,
-        padding: subtext ? "16px 28px 16px 18px" : "15px 28px 15px 16px",
+        padding: subtext ? "14px 26px 14px 16px" : "13px 26px 13px 14px",
         boxShadow: dark ? SHADOW.pillDark : SHADOW.pill,
         fontFamily: FONT_FAMILY,
         opacity: interpolate(frame, [startFrame, startFrame + 8], [0, 1], {
@@ -51,7 +53,7 @@ export const PillPopup: React.FC<PillPopupProps> = ({
           output: "perceptual-scale",
         }),
         translate: `0px ${
-          interpolate(frame, [startFrame, startFrame + 18], [30, 0], {
+          interpolate(frame, [startFrame, startFrame + 18], [28, 0], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
             easing: EASE_OUT,
@@ -63,8 +65,8 @@ export const PillPopup: React.FC<PillPopupProps> = ({
     >
       <div
         style={{
-          width: 48,
-          height: 48,
+          width: 44,
+          height: 44,
           borderRadius: 999,
           background: iconBg,
           display: "flex",
@@ -78,9 +80,9 @@ export const PillPopup: React.FC<PillPopupProps> = ({
       <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
         <span
           style={{
-            fontSize: 30,
+            fontSize: 28,
             fontWeight: 700,
-            color: dark ? "#ffffff" : COLORS.lightText,
+            color: dark ? "#ffffff" : palette.lightText,
             lineHeight: 1.15,
             whiteSpace: "nowrap",
             letterSpacing: "-0.02em",
@@ -91,9 +93,9 @@ export const PillPopup: React.FC<PillPopupProps> = ({
         {subtext && (
           <span
             style={{
-              fontSize: 22,
+              fontSize: 20,
               fontWeight: 500,
-              color: dark ? "rgba(255,255,255,0.72)" : COLORS.lightSubtext,
+              color: dark ? "rgba(219,234,254,0.82)" : palette.lightSubtext,
               lineHeight: 1.1,
               whiteSpace: "nowrap",
             }}
@@ -115,7 +117,7 @@ type WavyUnderlineProps = {
 };
 
 export const WavyUnderline: React.FC<WavyUnderlineProps> = ({
-  color = COLORS.lime,
+  color = COLORS.sky,
   startFrame = 12,
   duration = 20,
   width = "100%",
@@ -139,7 +141,7 @@ export const WavyUnderline: React.FC<WavyUnderlineProps> = ({
       preserveAspectRatio="none"
       style={{
         width,
-        height: 20,
+        height: 18,
         display: "block",
         overflow: "visible",
       }}
@@ -170,8 +172,8 @@ type MarkerHighlightProps = {
 
 export const MarkerHighlight: React.FC<MarkerHighlightProps> = ({
   children,
-  color = COLORS.lime,
-  textColor = COLORS.darkBgDeep,
+  color = COLORS.sky,
+  textColor = COLORS.blueDeep,
   startFrame = 10,
   duration = 16,
   paddingX = 18,
@@ -223,6 +225,12 @@ export const TopBadge: React.FC<TopBadgeProps> = ({
   startFrame = 0,
 }) => {
   const frame = useCurrentFrame();
+  const palette = useTheme();
+
+  const bg = dark ? palette.heroBadgeBg : palette.lightBadgeBg;
+  const border = dark ? palette.heroBadgeBorder : palette.lightBadgeBorder;
+  const color = dark ? palette.heroBadgeText : palette.lightBadgeText;
+  const dot = dark ? palette.heroBadgeDot : palette.lightBadgeDot;
 
   return (
     <div
@@ -230,19 +238,15 @@ export const TopBadge: React.FC<TopBadgeProps> = ({
         display: "inline-flex",
         alignItems: "center",
         gap: 12,
-        padding: "12px 26px",
+        padding: "11px 24px",
         borderRadius: 999,
-        background: dark
-          ? "rgba(150, 242, 61, 0.14)"
-          : "rgba(24, 136, 30, 0.10)",
-        border: dark
-          ? "1.5px solid rgba(150, 242, 61, 0.38)"
-          : "1.5px solid rgba(24, 136, 30, 0.28)",
+        background: bg,
+        border: `1.5px solid ${border}`,
         fontFamily: FONT_FAMILY,
-        fontSize: 26,
+        fontSize: 25,
         fontWeight: 700,
         letterSpacing: "0.01em",
-        color: dark ? COLORS.lime : COLORS.greenDark,
+        color,
         opacity: interpolate(frame, [startFrame, startFrame + 12], [0, 1], {
           extrapolateLeft: "clamp",
           extrapolateRight: "clamp",
@@ -259,8 +263,7 @@ export const TopBadge: React.FC<TopBadgeProps> = ({
           width: 10,
           height: 10,
           borderRadius: 999,
-          background: dark ? COLORS.lime : COLORS.green,
-          boxShadow: dark ? "0 0 12px #96f23d" : "none",
+          background: dot,
         }}
       />
       {text}

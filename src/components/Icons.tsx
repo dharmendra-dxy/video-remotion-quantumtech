@@ -1,4 +1,5 @@
 import React from "react";
+import { Img, staticFile } from "remotion";
 
 type IconProps = {
   readonly size?: number;
@@ -120,14 +121,6 @@ export const IconUsers: React.FC<IconProps> = ({ size, color = "currentColor", s
   </svg>
 );
 
-export const IconGraduationCap: React.FC<IconProps> = ({ size, color = "currentColor", strokeWidth }) => (
-  <svg {...base(size, strokeWidth)} stroke={color}>
-    <path d="M22 10L12 5 2 10l10 5 10-5z" />
-    <path d="M6 12v5c0 1.8 2.7 3 6 3s6-1.2 6-3v-5" />
-    <line x1="22" y1="10" x2="22" y2="16" />
-  </svg>
-);
-
 export const IconAward: React.FC<IconProps> = ({ size, color = "currentColor", strokeWidth }) => (
   <svg {...base(size, strokeWidth)} stroke={color}>
     <circle cx="12" cy="8.5" r="5.5" />
@@ -155,13 +148,6 @@ export const IconShieldCheck: React.FC<IconProps> = ({ size, color = "currentCol
   </svg>
 );
 
-export const IconArrowRight: React.FC<IconProps> = ({ size, color = "currentColor", strokeWidth = 2.5 }) => (
-  <svg {...base(size, strokeWidth)} stroke={color}>
-    <line x1="5" y1="12" x2="19" y2="12" />
-    <polyline points="12 5 19 12 12 19" />
-  </svg>
-);
-
 export const IconLayers: React.FC<IconProps> = ({ size, color = "currentColor", strokeWidth }) => (
   <svg {...base(size, strokeWidth)} stroke={color}>
     <polygon points="12 2 2 7 12 12 22 7 12 2" />
@@ -170,24 +156,30 @@ export const IconLayers: React.FC<IconProps> = ({ size, color = "currentColor", 
   </svg>
 );
 
-export const BrandMark: React.FC<{
+/** QuantumTech Digital logo image badge */
+export const BrandLogo: React.FC<{
   readonly size?: number;
-  readonly dark?: boolean;
-}> = ({ size = 40, dark = true }) => (
-  <svg width={size} height={size} viewBox="0 0 48 48" fill="none">
-    <circle
-      cx="24"
-      cy="24"
-      r="19"
-      stroke={dark ? "#96f23d" : "#18881e"}
-      strokeWidth="4.2"
+  readonly radius?: number;
+}> = ({ size = 44, radius = 12 }) => (
+  <div
+    style={{
+      width: size,
+      height: size,
+      borderRadius: radius,
+      overflow: "hidden",
+      flexShrink: 0,
+      boxShadow: "0 0 18px rgba(56, 189, 248, 0.4)",
+      border: "1.5px solid rgba(125, 211, 252, 0.45)",
+      background: "#081742",
+    }}
+  >
+    <Img
+      src={staticFile("logo/quantumtechdigital_logo.jpeg")}
+      style={{
+        width: "100%",
+        height: "100%",
+        objectFit: "cover",
+      }}
     />
-    <path
-      d="M15.5 24.5L21.5 30.5L33 17.5"
-      stroke={dark ? "#96f23d" : "#18881e"}
-      strokeWidth="4.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  </svg>
+  </div>
 );
