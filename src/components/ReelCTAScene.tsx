@@ -15,6 +15,9 @@ export type ReelCTASceneProps = {
   readonly actionVerb: "Comment" | "DM";
   readonly keyword: string;
   readonly footerLine: string;
+  readonly ctaPopFrame?: number;
+  readonly typeStartFrame?: number;
+  readonly typeEndFrame?: number;
 };
 
 /**
@@ -30,18 +33,22 @@ export const ReelCTAScene: React.FC<ReelCTASceneProps> = ({
   actionVerb,
   keyword,
   footerLine,
+  ctaPopFrame = 24,
+  typeStartFrame = 42,
+  typeEndFrame = 74,
 }) => {
   const frame = useCurrentFrame();
   const palette = useTheme();
 
   const ctaPulse = 1 + 0.035 * Math.sin(frame / 7);
   const typedCount = Math.floor(
-    interpolate(frame, [42, 74], [0, keyword.length], {
+    interpolate(frame, [typeStartFrame, typeEndFrame], [0, keyword.length], {
       extrapolateLeft: "clamp",
       extrapolateRight: "clamp",
     })
   );
   const typedWord = keyword.slice(0, typedCount);
+  const sendPressStart = typeEndFrame + 4;
 
   return (
     <AbsoluteFill style={{ fontFamily: FONT_FAMILY }}>
@@ -211,13 +218,13 @@ export const ReelCTAScene: React.FC<ReelCTASceneProps> = ({
             alignItems: "center",
             gap: 16,
             scale:
-              interpolate(frame, [24, 42], [0.72, 1], {
+              interpolate(frame, [ctaPopFrame, ctaPopFrame + 18], [0.72, 1], {
                 extrapolateLeft: "clamp",
                 extrapolateRight: "clamp",
                 easing: SPRING_POP,
                 output: "perceptual-scale",
               }) * ctaPulse,
-            opacity: interpolate(frame, [24, 34], [0, 1], {
+            opacity: interpolate(frame, [ctaPopFrame, ctaPopFrame + 10], [0, 1], {
               extrapolateLeft: "clamp",
               extrapolateRight: "clamp",
             }),
@@ -240,11 +247,11 @@ export const ReelCTAScene: React.FC<ReelCTASceneProps> = ({
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            opacity: interpolate(frame, [34, 46], [0, 1], {
+            opacity: interpolate(frame, [typeStartFrame - 8, typeStartFrame + 4], [0, 1], {
               extrapolateLeft: "clamp",
               extrapolateRight: "clamp",
             }),
-            translate: `0px ${interpolate(frame, [34, 48], [24, 0], {
+            translate: `0px ${interpolate(frame, [typeStartFrame - 8, typeStartFrame + 6], [24, 0], {
               extrapolateLeft: "clamp",
               extrapolateRight: "clamp",
               easing: EASE_OUT,
@@ -266,7 +273,7 @@ export const ReelCTAScene: React.FC<ReelCTASceneProps> = ({
               : actionVerb === "DM"
                 ? "Type a message..."
                 : "Add a comment..."}
-            {frame >= 40 && frame < 92 && Math.floor(frame / 7) % 2 === 0 && (
+            {frame >= typeStartFrame - 2 && frame < sendPressStart + 14 && Math.floor(frame / 7) % 2 === 0 && (
               <span
                 style={{
                   width: 4,
@@ -289,8 +296,8 @@ export const ReelCTAScene: React.FC<ReelCTASceneProps> = ({
               alignItems: "center",
               justifyContent: "center",
               scale:
-                frame >= 78 && frame <= 88
-                  ? interpolate(frame, [78, 83, 88], [1, 0.86, 1], {
+                frame >= sendPressStart && frame <= sendPressStart + 10
+                  ? interpolate(frame, [sendPressStart, sendPressStart + 5, sendPressStart + 10], [1, 0.86, 1], {
                       extrapolateLeft: "clamp",
                       extrapolateRight: "clamp",
                     })
@@ -309,7 +316,7 @@ export const ReelCTAScene: React.FC<ReelCTASceneProps> = ({
             fontSize: 28,
             fontWeight: 700,
             color: palette.brandPillBg,
-            opacity: interpolate(frame, [82, 98], [0, 1], {
+            opacity: interpolate(frame, [sendPressStart + 2, sendPressStart + 16], [0, 1], {
               extrapolateLeft: "clamp",
               extrapolateRight: "clamp",
             }),

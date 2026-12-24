@@ -35,9 +35,11 @@ import { COLORS, EASE_OUT, FONT_FAMILY, SHADOW, SPRING_POP } from "../design";
 import { ThemeProvider, useTheme } from "../theme";
 
 const S4_TRANSITION = 12;
-const S4_DURS = [156, 186, 242, 184, 114, 138] as const;
+// Synced to s4.mp3 (24.53s = 736f):
+// Hook 0–162f | Problem 162–306f | AlertFlow 306–438f | Trust 438–567f | Identity 567–663f | CTA 663–768f
+const S4_DURS = [174, 156, 144, 141, 108, 105] as const;
 export const S4_TOTAL_FRAMES =
-  S4_DURS.reduce((a, b) => a + b, 0) - 5 * S4_TRANSITION; // 960f = 32.0s
+  S4_DURS.reduce((a, b) => a + b, 0) - 5 * S4_TRANSITION; // 768f = 25.60s
 
 const S4Hook: React.FC = () => {
   const frame = useCurrentFrame();
@@ -170,9 +172,9 @@ const S4Problem: React.FC = () => {
   const frame = useCurrentFrame();
   const palette = useTheme();
   const steps = [
-    { time: "08:00 AM", title: "Bachcha school nahi aaya", sub: "Absent marked in class", bg: COLORS.amberBg, color: COLORS.amber, d: 18 },
-    { time: "02:30 PM", title: "Chhutti ke time pata chala", sub: "6+ ghante ki deri!", bg: COLORS.redBg, color: COLORS.red, d: 62 },
-    { time: "PROBLEM", title: "Der ho sakti hai", sub: "Parents panic & trust toot ta hai", bg: COLORS.redBg, color: COLORS.red, d: 106 },
+    { time: "08:00 AM", title: "Bachcha school nahi aaya", sub: "Absent marked in class", bg: COLORS.amberBg, color: COLORS.amber, d: 10 },
+    { time: "02:30 PM", title: "Chhutti ke time pata chala", sub: "6+ ghante ki deri!", bg: COLORS.redBg, color: COLORS.red, d: 44 },
+    { time: "PROBLEM", title: "Der ho sakti hai", sub: "Parents panic & trust toot ta hai", bg: COLORS.redBg, color: COLORS.red, d: 78 },
   ];
 
   return (
@@ -225,7 +227,7 @@ const S4Problem: React.FC = () => {
 const S4AlertFlow: React.FC = () => {
   const frame = useCurrentFrame();
   const palette = useTheme();
-  const sent = frame >= 76;
+  const sent = frame >= 56;
 
   return (
     <AbsoluteFill style={{ fontFamily: FONT_FAMILY }}>
@@ -290,8 +292,8 @@ const S4AlertFlow: React.FC = () => {
           display: "flex",
           flexDirection: "column",
           gap: 18,
-          opacity: interpolate(frame, [68, 82], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
-          scale: interpolate(frame, [68, 92], [0.8, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: SPRING_POP, output: "perceptual-scale" }),
+          opacity: interpolate(frame, [48, 60], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
+          scale: interpolate(frame, [48, 68], [0.8, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: SPRING_POP, output: "perceptual-scale" }),
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
@@ -312,7 +314,7 @@ const S4AlertFlow: React.FC = () => {
       </div>
 
       <div style={{ position: "absolute", right: 64, top: 1140 }}>
-        <PillPopup icon={<IconClock size={24} color="#1d4ed8" />} iconBg={COLORS.royalBg} text="Within 1 minute" startFrame={110} tiltDeg={-2} />
+        <PillPopup icon={<IconClock size={24} color="#1d4ed8" />} iconBg={COLORS.royalBg} text="Within 1 minute" startFrame={82} tiltDeg={-2} />
       </div>
     </AbsoluteFill>
   );
@@ -339,9 +341,9 @@ const S4Trust: React.FC = () => {
 
       <div style={{ position: "absolute", left: 60, right: 60, top: 490, display: "flex", flexDirection: "column", gap: 26 }}>
         {[
-          { icon: IconPhoneOff, title: "Kam manual phone calls", sub: "Office staff ka daily stress khatam", d: 18 },
-          { icon: IconCheckCircle, title: "Instant transparency", sub: "Parents stay informed on time", d: 52 },
-          { icon: IconShieldCheck, title: "Stronger school identity", sub: "Modern, caring & reliable school", d: 86, highlight: true },
+          { icon: IconPhoneOff, title: "Kam manual phone calls", sub: "Office staff ka daily stress khatam", d: 10 },
+          { icon: IconCheckCircle, title: "Instant transparency", sub: "Parents stay informed on time", d: 36 },
+          { icon: IconShieldCheck, title: "Stronger school identity", sub: "Modern, caring & reliable school", d: 62, highlight: true },
         ].map((item) => {
           const Icon = item.icon;
           return (
@@ -397,23 +399,33 @@ const S4Identity: React.FC = () => {
 export const ReelS4Alert: React.FC = () => (
   <ThemeProvider variant="iceCobalt">
     <AbsoluteFill>
+      {/* Primary Voiceover s4.mp3 (24.53s = 736 frames) */}
+      <Audio
+        name="Voiceover (s4.mp3)"
+        src={staticFile("audio/reels/s4.mp3")}
+        durationInFrames={736}
+        volume={1}
+      />
       <Audio
         name="Background music"
         src={staticFile("audio/bg-music.wav")}
         durationInFrames={S4_TOTAL_FRAMES}
-        volume={(f) => interpolate(f, [0, 26, S4_TOTAL_FRAMES - 54, S4_TOTAL_FRAMES], [0, 0.14, 0.14, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}
+        volume={(f) => interpolate(f, [0, 24, S4_TOTAL_FRAMES - 48, S4_TOTAL_FRAMES], [0, 0.07, 0.07, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}
       />
-      <Audio name="S1->S2 whoosh" src={staticFile("audio/whoosh.wav")} from={144} durationInFrames={24} volume={0.34} />
-      <Audio name="S2->S3 whip" src={staticFile("audio/whip.wav")} from={318} durationInFrames={20} volume={0.28} />
-      <Audio name="S3->S4 whoosh" src={staticFile("audio/whoosh.wav")} from={548} durationInFrames={24} volume={0.36} />
-      <Audio name="S4->S5 whoosh" src={staticFile("audio/whoosh.wav")} from={720} durationInFrames={24} volume={0.32} />
-      <Audio name="S5->S6 whoosh" src={staticFile("audio/whoosh.wav")} from={822} durationInFrames={24} volume={0.36} />
-      <Audio name="Phone buzz ping" src={staticFile("audio/ping.wav")} from={36} durationInFrames={22} volume={0.32} />
-      <Audio name="Alert sent ding" src={staticFile("audio/ding.wav")} from={394} durationInFrames={36} volume={0.36} />
-      <Audio name="Trust punch" src={staticFile("audio/oe-button-thunk.wav")} from={634} durationInFrames={20} volume={0.40} />
-      <Audio name="CTA pop" src={staticFile("audio/oe-button-thunk.wav")} from={846} durationInFrames={20} volume={0.42} />
-      <Audio name="CTA click" src={staticFile("audio/click.wav")} from={900} durationInFrames={16} volume={0.42} />
-      <Audio name="CTA chime" src={staticFile("audio/ding.wav")} from={906} durationInFrames={38} volume={0.30} />
+      {/* Transitions synced to cut frames */}
+      <Audio name="S1->S2 whoosh" src={staticFile("audio/whoosh.wav")} from={162} durationInFrames={22} volume={0.22} />
+      <Audio name="S2->S3 whip" src={staticFile("audio/whip.wav")} from={306} durationInFrames={18} volume={0.18} />
+      <Audio name="S3->S4 whoosh" src={staticFile("audio/whoosh.wav")} from={438} durationInFrames={22} volume={0.24} />
+      <Audio name="S4->S5 whoosh" src={staticFile("audio/whoosh.wav")} from={567} durationInFrames={22} volume={0.22} />
+      <Audio name="S5->S6 whoosh" src={staticFile("audio/whoosh.wav")} from={663} durationInFrames={22} volume={0.24} />
+      {/* Action SFX */}
+      <Audio name="Phone buzz ping" src={staticFile("audio/ping.wav")} from={36} durationInFrames={20} volume={0.18} />
+      <Audio name="Alert sent ding" src={staticFile("audio/ding.wav")} from={362} durationInFrames={34} volume={0.24} />
+      <Audio name="Trust punch" src={staticFile("audio/oe-button-thunk.wav")} from={500} durationInFrames={18} volume={0.22} />
+      <Audio name="CTA pop" src={staticFile("audio/oe-button-thunk.wav")} from={679} durationInFrames={18} volume={0.24} />
+      <Audio name="Comment typing" src={staticFile("audio/fd-keyboard-clatter.wav")} from={691} durationInFrames={26} volume={0.14} />
+      <Audio name="CTA click" src={staticFile("audio/click.wav")} from={721} durationInFrames={16} volume={0.26} />
+      <Audio name="CTA chime" src={staticFile("audio/ding.wav")} from={727} durationInFrames={34} volume={0.20} />
 
       <TransitionSeries>
         <TransitionSeries.Sequence name="S4.1 Hook" durationInFrames={S4_DURS[0]}>
@@ -445,6 +457,9 @@ export const ReelS4Alert: React.FC = () => (
             actionVerb="Comment"
             keyword="ALERT"
             footerLine="Hum aapse contact karenge!"
+            ctaPopFrame={16}
+            typeStartFrame={28}
+            typeEndFrame={54}
           />
         </TransitionSeries.Sequence>
       </TransitionSeries>

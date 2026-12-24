@@ -31,9 +31,11 @@ import { COLORS, EASE_OUT, FONT_FAMILY, SHADOW } from "../design";
 import { ThemeProvider, useTheme } from "../theme";
 
 const S3_TRANSITION = 12;
-const S3_DURS = [156, 192, 230, 192, 112, 138] as const;
+// Synced to s3.mp3 (25.39s = 762f):
+// Hook 0–96f | ScanDemo 96–366f | NoProxy 366–501f | Office 501–654f | CTA 654–792f
+const S3_DURS = [108, 282, 147, 165, 138] as const;
 export const S3_TOTAL_FRAMES =
-  S3_DURS.reduce((a, b) => a + b, 0) - 5 * S3_TRANSITION; // 960f = 32.0s
+  S3_DURS.reduce((a, b) => a + b, 0) - 4 * S3_TRANSITION; // 792f = 26.40s
 
 const S3Hook: React.FC = () => {
   const frame = useCurrentFrame();
@@ -114,9 +116,9 @@ const S3NoProxy: React.FC = () => {
   const frame = useCurrentFrame();
   const palette = useTheme();
   const items = [
-    { label: "Na Register", sub: "No paper roll calls", icon: IconCalendarX, delay: 18 },
-    { label: "Na Signature", sub: "No manual staff sign-in", icon: IconUserX, delay: 56 },
-    { label: "Na Proxy Present", sub: "100% genuine verification", icon: IconShieldCheck, delay: 94 },
+    { label: "Na Register", sub: "No paper roll calls", icon: IconCalendarX, delay: 8 },
+    { label: "Na Signature", sub: "No manual staff sign-in", icon: IconUserX, delay: 34 },
+    { label: "Na Proxy Present", sub: "100% genuine verification", icon: IconShieldCheck, delay: 62 },
   ];
 
   return (
@@ -173,7 +175,7 @@ const S3NoProxy: React.FC = () => {
 const S3ScanDemo: React.FC = () => {
   const frame = useCurrentFrame();
   const palette = useTheme();
-  const matched = frame >= 92;
+  const matched = frame >= 204;
   const laserY = interpolate((frame % 54), [0, 27, 54], [20, 290, 20], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
 
   return (
@@ -253,7 +255,7 @@ const S3ScanDemo: React.FC = () => {
       </div>
 
       <div style={{ position: "absolute", right: 64, top: 1125 }}>
-        <PillPopup icon={<IconUserCheck size={24} color="#0f172a" />} iconBg="#38bdf8" text="Zero proxy" startFrame={112} tiltDeg={-2} dark />
+        <PillPopup icon={<IconUserCheck size={24} color="#0f172a" />} iconBg="#38bdf8" text="Zero proxy" startFrame={224} tiltDeg={-2} dark />
       </div>
     </AbsoluteFill>
   );
@@ -302,72 +304,54 @@ const S3OfficeSummary: React.FC = () => {
   );
 };
 
-const S3QuickRecap: React.FC = () => {
-  const frame = useCurrentFrame();
-  return (
-    <AbsoluteFill style={{ fontFamily: FONT_FAMILY }}>
-      <Backdrop theme="dark" glowX="50%" glowY="50%" />
-      <div style={{ position: "absolute", top: 150, left: 72, right: 72, textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center", gap: 28 }}>
-        <TopBadge text="Fast · Secure · Modern" dark startFrame={0} />
-        <div style={{ fontSize: 84, fontWeight: 800, color: "#ffffff", lineHeight: 1.08 }}>
-          Student ya staff,
-          <br />
-          <span style={{ color: "#dbeafe" }}>ek second mein present.</span>
-        </div>
-        <div style={{ display: "flex", gap: 22, marginTop: 40, opacity: interpolate(frame, [16, 30], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) }}>
-          {["Contactless", "No Proxy", "Auto Log"].map((t) => (
-            <div key={t} style={{ background: "#0f172a", color: "#7dd3fc", fontSize: 28, fontWeight: 800, padding: "20px 30px", borderRadius: 999, boxShadow: SHADOW.cardDark }}>
-              ✓ {t}
-            </div>
-          ))}
-        </div>
-      </div>
-    </AbsoluteFill>
-  );
-};
-
 export const ReelS3Face: React.FC = () => (
   <ThemeProvider variant="blue500">
     <AbsoluteFill>
+      {/* Primary Voiceover s3.mp3 (25.39s = 762 frames) */}
+      <Audio
+        name="Voiceover (s3.mp3)"
+        src={staticFile("audio/reels/s3.mp3")}
+        durationInFrames={762}
+        volume={1}
+      />
       <Audio
         name="Background music"
         src={staticFile("audio/bg-music.wav")}
         durationInFrames={S3_TOTAL_FRAMES}
-        volume={(f) => interpolate(f, [0, 26, S3_TOTAL_FRAMES - 54, S3_TOTAL_FRAMES], [0, 0.14, 0.14, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}
+        volume={(f) => interpolate(f, [0, 24, S3_TOTAL_FRAMES - 48, S3_TOTAL_FRAMES], [0, 0.07, 0.07, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}
       />
-      <Audio name="S1->S2 whoosh" src={staticFile("audio/whoosh.wav")} from={144} durationInFrames={24} volume={0.34} />
-      <Audio name="S2->S3 whip" src={staticFile("audio/whip.wav")} from={324} durationInFrames={20} volume={0.28} />
-      <Audio name="S3->S4 whoosh" src={staticFile("audio/whoosh.wav")} from={542} durationInFrames={24} volume={0.36} />
-      <Audio name="S4->S5 whoosh" src={staticFile("audio/whoosh.wav")} from={722} durationInFrames={24} volume={0.32} />
-      <Audio name="S5->S6 whoosh" src={staticFile("audio/whoosh.wav")} from={822} durationInFrames={24} volume={0.36} />
-      <Audio name="Scan matched ding" src={staticFile("audio/ding.wav")} from={416} durationInFrames={36} volume={0.36} />
-      <Audio name="No proxy ping" src={staticFile("audio/ping.wav")} from={436} durationInFrames={20} volume={0.26} />
-      <Audio name="CTA pop" src={staticFile("audio/oe-button-thunk.wav")} from={846} durationInFrames={20} volume={0.42} />
-      <Audio name="CTA click" src={staticFile("audio/click.wav")} from={900} durationInFrames={16} volume={0.42} />
-      <Audio name="CTA chime" src={staticFile("audio/ding.wav")} from={906} durationInFrames={38} volume={0.30} />
+      {/* Transitions synced to cut frames */}
+      <Audio name="S1->S2 whoosh" src={staticFile("audio/whoosh.wav")} from={96} durationInFrames={22} volume={0.22} />
+      <Audio name="S2->S3 whip" src={staticFile("audio/whip.wav")} from={366} durationInFrames={18} volume={0.18} />
+      <Audio name="S3->S4 whoosh" src={staticFile("audio/whoosh.wav")} from={501} durationInFrames={22} volume={0.24} />
+      <Audio name="S4->S5 whoosh" src={staticFile("audio/whoosh.wav")} from={654} durationInFrames={22} volume={0.24} />
+      {/* Action SFX */}
+      <Audio name="Face popup ping" src={staticFile("audio/ping.wav")} from={32} durationInFrames={18} volume={0.16} />
+      <Audio name="Scan matched ding" src={staticFile("audio/ding.wav")} from={300} durationInFrames={34} volume={0.24} />
+      <Audio name="No proxy ping" src={staticFile("audio/ping.wav")} from={320} durationInFrames={18} volume={0.16} />
+      <Audio name="CTA pop" src={staticFile("audio/oe-button-thunk.wav")} from={690} durationInFrames={18} volume={0.24} />
+      <Audio name="DM typing" src={staticFile("audio/fd-keyboard-clatter.wav")} from={708} durationInFrames={26} volume={0.14} />
+      <Audio name="CTA click" src={staticFile("audio/click.wav")} from={740} durationInFrames={16} volume={0.26} />
+      <Audio name="CTA chime" src={staticFile("audio/ding.wav")} from={746} durationInFrames={34} volume={0.20} />
 
       <TransitionSeries>
         <TransitionSeries.Sequence name="S3.1 Hook" durationInFrames={S3_DURS[0]}>
           <S3Hook />
         </TransitionSeries.Sequence>
         <TransitionSeries.Transition presentation={slide({ direction: "from-right" })} timing={linearTiming({ durationInFrames: S3_TRANSITION })} />
-        <TransitionSeries.Sequence name="S3.2 No Proxy" durationInFrames={S3_DURS[1]}>
-          <S3NoProxy />
+        <TransitionSeries.Sequence name="S3.2 Face Scan Demo" durationInFrames={S3_DURS[1]}>
+          <S3ScanDemo />
         </TransitionSeries.Sequence>
         <TransitionSeries.Transition presentation={fade()} timing={linearTiming({ durationInFrames: S3_TRANSITION })} />
-        <TransitionSeries.Sequence name="S3.3 Face Scan Demo" durationInFrames={S3_DURS[2]}>
-          <S3ScanDemo />
+        <TransitionSeries.Sequence name="S3.3 No Proxy" durationInFrames={S3_DURS[2]}>
+          <S3NoProxy />
         </TransitionSeries.Sequence>
         <TransitionSeries.Transition presentation={slide({ direction: "from-bottom" })} timing={linearTiming({ durationInFrames: S3_TRANSITION })} />
         <TransitionSeries.Sequence name="S3.4 Office Summary" durationInFrames={S3_DURS[3]}>
           <S3OfficeSummary />
         </TransitionSeries.Sequence>
-        <TransitionSeries.Transition presentation={fade()} timing={linearTiming({ durationInFrames: S3_TRANSITION })} />
-        <TransitionSeries.Sequence name="S3.5 Quick Recap" durationInFrames={S3_DURS[4]}>
-          <S3QuickRecap />
-        </TransitionSeries.Sequence>
         <TransitionSeries.Transition presentation={slide({ direction: "from-bottom" })} timing={linearTiming({ durationInFrames: S3_TRANSITION })} />
-        <TransitionSeries.Sequence name="S3.6 CTA" durationInFrames={S3_DURS[5]}>
+        <TransitionSeries.Sequence name="S3.5 CTA" durationInFrames={S3_DURS[4]}>
           <ReelCTAScene
             headlineTop="Apne school mein"
             highlightWord="Face Demo"
@@ -376,6 +360,9 @@ export const ReelS3Face: React.FC = () => (
             actionVerb="DM"
             keyword="FACE"
             footerLine="Hum aapse contact karenge!"
+            ctaPopFrame={36}
+            typeStartFrame={54}
+            typeEndFrame={82}
           />
         </TransitionSeries.Sequence>
       </TransitionSeries>

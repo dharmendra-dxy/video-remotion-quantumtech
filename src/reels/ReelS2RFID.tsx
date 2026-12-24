@@ -32,9 +32,11 @@ import { COLORS, EASE_OUT, FONT_FAMILY, SHADOW, SPRING_POP } from "../design";
 import { ThemeProvider, useTheme } from "../theme";
 
 const S2_TRANSITION = 12;
-const S2_DURS = [150, 180, 220, 190, 130, 144] as const;
+// Synced to s2.mp3 (25.39s = 762f):
+// Hook 0–96f | Problem 96–306f | TapDemo 306–480f | Benefit 480–552f | Office 552–666f | CTA 666–792f
+const S2_DURS = [108, 222, 186, 84, 126, 126] as const;
 export const S2_TOTAL_FRAMES =
-  S2_DURS.reduce((a, b) => a + b, 0) - 5 * S2_TRANSITION; // 954f = 31.8s
+  S2_DURS.reduce((a, b) => a + b, 0) - 5 * S2_TRANSITION; // 792f = 26.40s
 
 const S2Hook: React.FC = () => {
   const frame = useCurrentFrame();
@@ -202,9 +204,9 @@ const S2Problem: React.FC = () => {
   const frame = useCurrentFrame();
   const palette = useTheme();
   const items = [
-    { label: "Roz subah roll call", sub: "Har class mein naam pukaarna", delay: 20, color: COLORS.red, bg: COLORS.redBg },
-    { label: "Register bharna", sub: "Manual tick & total karna", delay: 56, color: COLORS.amber, bg: COLORS.amberBg },
-    { label: "Padhai ka time waste", sub: "Roz 15+ minute sirf attendance", delay: 92, color: COLORS.blue, bg: COLORS.royalBg },
+    { label: "Roz subah roll call", sub: "Har class mein naam pukaarna", delay: 32, color: COLORS.red, bg: COLORS.redBg },
+    { label: "Register bharna", sub: "Manual tick & total karna", delay: 84, color: COLORS.amber, bg: COLORS.amberBg },
+    { label: "Padhai ka time waste", sub: "Roz 15+ minute sirf attendance", delay: 136, color: COLORS.blue, bg: COLORS.royalBg },
   ];
 
   return (
@@ -488,9 +490,9 @@ const S2Benefit: React.FC = () => {
 
       <div style={{ position: "absolute", left: 60, right: 60, top: 530, display: "flex", flexDirection: "column", gap: 24 }}>
         {[
-          { title: "No roll call delay", sub: "Save 15+ minutes every morning", highlight: false, d: 14 },
-          { title: "100% accurate log", sub: "Timestamped digital gate entries", highlight: false, d: 34 },
-          { title: "Live office visibility", sub: "Every class on one screen", highlight: true, d: 54 },
+          { title: "No roll call delay", sub: "Save 15+ minutes every morning", highlight: false, d: 8 },
+          { title: "100% accurate log", sub: "Timestamped digital gate entries", highlight: false, d: 24 },
+          { title: "Live office visibility", sub: "Every class on one screen", highlight: true, d: 40 },
         ].map((c) => (
           <div
             key={c.title}
@@ -524,23 +526,33 @@ const S2Benefit: React.FC = () => {
 export const ReelS2RFID: React.FC = () => (
   <ThemeProvider variant="skyAiry">
     <AbsoluteFill>
+      {/* Primary Voiceover s2.mp3 (25.39s = 762 frames) */}
+      <Audio
+        name="Voiceover (s2.mp3)"
+        src={staticFile("audio/reels/s2.mp3")}
+        durationInFrames={762}
+        volume={1}
+      />
       <Audio
         name="Background music"
         src={staticFile("audio/bg-music.wav")}
         durationInFrames={S2_TOTAL_FRAMES}
-        volume={(f) => interpolate(f, [0, 26, S2_TOTAL_FRAMES - 54, S2_TOTAL_FRAMES], [0, 0.14, 0.14, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}
+        volume={(f) => interpolate(f, [0, 24, S2_TOTAL_FRAMES - 48, S2_TOTAL_FRAMES], [0, 0.07, 0.07, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}
       />
-      <Audio name="S1->S2 whoosh" src={staticFile("audio/whoosh.wav")} from={138} durationInFrames={24} volume={0.34} />
-      <Audio name="S2->S3 whip" src={staticFile("audio/whip.wav")} from={306} durationInFrames={20} volume={0.28} />
-      <Audio name="S3->S4 whoosh" src={staticFile("audio/whoosh.wav")} from={514} durationInFrames={24} volume={0.36} />
-      <Audio name="S4->S5 whoosh" src={staticFile("audio/whoosh.wav")} from={692} durationInFrames={24} volume={0.32} />
-      <Audio name="S5->S6 whoosh" src={staticFile("audio/whoosh.wav")} from={810} durationInFrames={24} volume={0.36} />
-      <Audio name="Card tap ping" src={staticFile("audio/ping.wav")} from={32} durationInFrames={20} volume={0.24} />
-      <Audio name="RFID tap ding" src={staticFile("audio/ding.wav")} from={370} durationInFrames={36} volume={0.36} />
-      <Audio name="Benefit punch" src={staticFile("audio/oe-button-thunk.wav")} from={746} durationInFrames={20} volume={0.42} />
-      <Audio name="CTA pop" src={staticFile("audio/oe-button-thunk.wav")} from={834} durationInFrames={20} volume={0.40} />
-      <Audio name="CTA click" src={staticFile("audio/click.wav")} from={888} durationInFrames={16} volume={0.42} />
-      <Audio name="CTA chime" src={staticFile("audio/ding.wav")} from={894} durationInFrames={38} volume={0.30} />
+      {/* Transitions synced to cut frames */}
+      <Audio name="S1->S2 whoosh" src={staticFile("audio/whoosh.wav")} from={96} durationInFrames={22} volume={0.22} />
+      <Audio name="S2->S3 whip" src={staticFile("audio/whip.wav")} from={306} durationInFrames={18} volume={0.18} />
+      <Audio name="S3->S4 whoosh" src={staticFile("audio/whoosh.wav")} from={480} durationInFrames={22} volume={0.24} />
+      <Audio name="S4->S5 whoosh" src={staticFile("audio/whoosh.wav")} from={552} durationInFrames={22} volume={0.22} />
+      <Audio name="S5->S6 whoosh" src={staticFile("audio/whoosh.wav")} from={666} durationInFrames={22} volume={0.24} />
+      {/* Action SFX */}
+      <Audio name="Card tap ping" src={staticFile("audio/ping.wav")} from={32} durationInFrames={18} volume={0.16} />
+      <Audio name="RFID tap ding" src={staticFile("audio/ding.wav")} from={370} durationInFrames={34} volume={0.24} />
+      <Audio name="Benefit punch" src={staticFile("audio/oe-button-thunk.wav")} from={520} durationInFrames={18} volume={0.24} />
+      <Audio name="CTA pop" src={staticFile("audio/oe-button-thunk.wav")} from={696} durationInFrames={18} volume={0.24} />
+      <Audio name="Comment typing" src={staticFile("audio/fd-keyboard-clatter.wav")} from={708} durationInFrames={26} volume={0.14} />
+      <Audio name="CTA click" src={staticFile("audio/click.wav")} from={738} durationInFrames={16} volume={0.26} />
+      <Audio name="CTA chime" src={staticFile("audio/ding.wav")} from={744} durationInFrames={34} volume={0.20} />
 
       <TransitionSeries>
         <TransitionSeries.Sequence name="S2.1 Hook" durationInFrames={S2_DURS[0]}>
@@ -555,12 +567,12 @@ export const ReelS2RFID: React.FC = () => (
           <S2TapDemo />
         </TransitionSeries.Sequence>
         <TransitionSeries.Transition presentation={slide({ direction: "from-bottom" })} timing={linearTiming({ durationInFrames: S2_TRANSITION })} />
-        <TransitionSeries.Sequence name="S2.4 Office Screen" durationInFrames={S2_DURS[3]}>
-          <S2OfficeScreen />
+        <TransitionSeries.Sequence name="S2.4 Benefits" durationInFrames={S2_DURS[3]}>
+          <S2Benefit />
         </TransitionSeries.Sequence>
         <TransitionSeries.Transition presentation={fade()} timing={linearTiming({ durationInFrames: S2_TRANSITION })} />
-        <TransitionSeries.Sequence name="S2.5 Benefits" durationInFrames={S2_DURS[4]}>
-          <S2Benefit />
+        <TransitionSeries.Sequence name="S2.5 Office Screen" durationInFrames={S2_DURS[4]}>
+          <S2OfficeScreen />
         </TransitionSeries.Sequence>
         <TransitionSeries.Transition presentation={slide({ direction: "from-bottom" })} timing={linearTiming({ durationInFrames: S2_TRANSITION })} />
         <TransitionSeries.Sequence name="S2.6 CTA" durationInFrames={S2_DURS[5]}>
@@ -572,6 +584,9 @@ export const ReelS2RFID: React.FC = () => (
             actionVerb="Comment"
             keyword="RFID"
             footerLine="Hum aapse contact karenge!"
+            ctaPopFrame={30}
+            typeStartFrame={42}
+            typeEndFrame={68}
           />
         </TransitionSeries.Sequence>
       </TransitionSeries>
