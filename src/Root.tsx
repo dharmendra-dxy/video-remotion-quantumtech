@@ -5,6 +5,12 @@ import { ReelS3Face, S3_TOTAL_FRAMES } from "./reels/ReelS3Face";
 import { ReelS4Alert, S4_TOTAL_FRAMES } from "./reels/ReelS4Alert";
 import { ReelS5Fees, S5_TOTAL_FRAMES } from "./reels/ReelS5Fees";
 import { TOTAL_DURATION_FRAMES, VIDEO_FPS, VIDEO_HEIGHT, VIDEO_WIDTH } from "./design";
+import { MedicalShopReel } from "./medical-shop/MedicalShopReel";
+import { MED_TOTAL_FRAMES } from "./medical-shop/config";
+import { MedicalShopMS2 } from "./medical-shop/ms2/MedicalShopMS2";
+import { MS2_TOTAL_FRAMES } from "./medical-shop/ms2/config";
+import { MedicalShopMS3 } from "./medical-shop/ms3/MedicalShopMS3";
+import { MS3_TOTAL_FRAMES } from "./medical-shop/ms3/config";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -76,6 +82,93 @@ export const RemotionRoot: React.FC = () => {
         fps={VIDEO_FPS}
         width={VIDEO_WIDTH}
         height={VIDEO_HEIGHT}
+      />
+
+      {/* Medical Shop · UP FSDA Website Mandate (all 3 registered blue themes, 53.6s) */}
+      <Composition
+        id="MedicalShopReel-Blue500"
+        component={MedicalShopReel}
+        durationInFrames={MED_TOTAL_FRAMES}
+        fps={VIDEO_FPS}
+        width={VIDEO_WIDTH}
+        height={VIDEO_HEIGHT}
+        defaultProps={{ themeVariant: "blue500" }}
+      />
+      <Composition
+        id="MedicalShopReel-SkyAiry"
+        component={MedicalShopReel}
+        durationInFrames={MED_TOTAL_FRAMES}
+        fps={VIDEO_FPS}
+        width={VIDEO_WIDTH}
+        height={VIDEO_HEIGHT}
+        defaultProps={{ themeVariant: "skyAiry" }}
+      />
+      <Composition
+        id="MedicalShopReel-IceCobalt"
+        component={MedicalShopReel}
+        durationInFrames={MED_TOTAL_FRAMES}
+        fps={VIDEO_FPS}
+        width={VIDEO_WIDTH}
+        height={VIDEO_HEIGHT}
+        defaultProps={{ themeVariant: "iceCobalt" }}
+      />
+
+      {/* Medical Shop MS2 · Sharma Ji / WEBSITE CTA (ms2.mp3, 83.6s, all 3 themes) */}
+      <Composition
+        id="MedicalShopMS2-Blue500"
+        component={MedicalShopMS2}
+        durationInFrames={MS2_TOTAL_FRAMES}
+        fps={VIDEO_FPS}
+        width={VIDEO_WIDTH}
+        height={VIDEO_HEIGHT}
+        defaultProps={{ themeVariant: "blue500" }}
+      />
+      <Composition
+        id="MedicalShopMS2-SkyAiry"
+        component={MedicalShopMS2}
+        durationInFrames={MS2_TOTAL_FRAMES}
+        fps={VIDEO_FPS}
+        width={VIDEO_WIDTH}
+        height={VIDEO_HEIGHT}
+        defaultProps={{ themeVariant: "skyAiry" }}
+      />
+      <Composition
+        id="MedicalShopMS2-IceCobalt"
+        component={MedicalShopMS2}
+        durationInFrames={MS2_TOTAL_FRAMES}
+        fps={VIDEO_FPS}
+        width={VIDEO_WIDTH}
+        height={VIDEO_HEIGHT}
+        defaultProps={{ themeVariant: "iceCobalt" }}
+      />
+
+      {/* Medical Shop MS3 · Gupta Ji / MEDICAL STORE CTA (ms3.mp3, 89.2s, all 3 themes) */}
+      <Composition
+        id="MedicalShopMS3-Blue500"
+        component={MedicalShopMS3}
+        durationInFrames={MS3_TOTAL_FRAMES}
+        fps={VIDEO_FPS}
+        width={VIDEO_WIDTH}
+        height={VIDEO_HEIGHT}
+        defaultProps={{ themeVariant: "blue500" }}
+      />
+      <Composition
+        id="MedicalShopMS3-SkyAiry"
+        component={MedicalShopMS3}
+        durationInFrames={MS3_TOTAL_FRAMES}
+        fps={VIDEO_FPS}
+        width={VIDEO_WIDTH}
+        height={VIDEO_HEIGHT}
+        defaultProps={{ themeVariant: "skyAiry" }}
+      />
+      <Composition
+        id="MedicalShopMS3-IceCobalt"
+        component={MedicalShopMS3}
+        durationInFrames={MS3_TOTAL_FRAMES}
+        fps={VIDEO_FPS}
+        width={VIDEO_WIDTH}
+        height={VIDEO_HEIGHT}
+        defaultProps={{ themeVariant: "iceCobalt" }}
       />
     </>
   );
