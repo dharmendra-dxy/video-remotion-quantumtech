@@ -11,6 +11,8 @@ import { MedicalShopMS2 } from "./medical-shop/ms2/MedicalShopMS2";
 import { MS2_TOTAL_FRAMES } from "./medical-shop/ms2/config";
 import { MedicalShopMS3 } from "./medical-shop/ms3/MedicalShopMS3";
 import { MS3_TOTAL_FRAMES } from "./medical-shop/ms3/config";
+import { GymReel } from "./gym/GymReel";
+import { GYM_TOTAL_FRAMES } from "./gym/config";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -169,6 +171,17 @@ export const RemotionRoot: React.FC = () => {
         width={VIDEO_WIDTH}
         height={VIDEO_HEIGHT}
         defaultProps={{ themeVariant: "iceCobalt" }}
+      />
+
+      {/* GYM · Gym Website from ₹4,999 (skyAiry primary, voiceover slot ready) */}
+      <Composition
+        id="GymReel-SkyAiry"
+        component={GymReel}
+        durationInFrames={GYM_TOTAL_FRAMES}
+        fps={VIDEO_FPS}
+        width={VIDEO_WIDTH}
+        height={VIDEO_HEIGHT}
+        defaultProps={{ themeVariant: "skyAiry" }}
       />
     </>
   );
