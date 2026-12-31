@@ -1,6 +1,6 @@
 import React, { createContext, useContext } from "react";
 
-export type ThemeVariantId = "blue500" | "skyAiry" | "iceCobalt";
+export type ThemeVariantId = "blue500" | "skyAiry" | "iceCobalt" | "pharmaEmerald";
 
 export type ThemePalette = {
   readonly id: ThemeVariantId;
@@ -277,18 +277,89 @@ export const THEME_PALETTES: Record<ThemeVariantId, ThemePalette> = {
     searchIconColor: "#60a5fa",
     speedBadgeDark: true,
   },
+
+  // REGISTERED THEME: "PharmaEmerald" (v4) — Light-to-Dark Green + Yellow + White + Black (Pharmacy / Healthcare)
+  pharmaEmerald: {
+    id: "pharmaEmerald",
+    label: "PharmaEmerald",
+
+    heroBg: (gx, gy) =>
+      `radial-gradient(ellipse 100% 80% at ${gx} ${gy}, #16a34a 0%, #0d7a46 48%, #053e25 100%)`,
+    heroGlow: "rgba(250, 204, 21, 0.24)",
+    heroGridDot: "rgba(255, 255, 255, 0.16)",
+    heroWave: "rgba(255, 255, 255, 0.11)",
+    heroText: "#ffffff",
+    heroSubtext: "rgba(236, 253, 245, 0.92)",
+    heroAccentText: "#facc15",
+    heroUnderline: "#facc15",
+    heroThread: "#fde047",
+    heroHighlightBg: "#facc15",
+    heroHighlightText: "#0a0f0d",
+    heroBadgeBg: "rgba(10, 15, 13, 0.62)",
+    heroBadgeBorder: "rgba(250, 204, 21, 0.72)",
+    heroBadgeText: "#ffffff",
+    heroBadgeDot: "#facc15",
+    heroCardDarkBg: "#0a0f0d",
+    heroCardHighlightBg: "#0a0f0d",
+    heroCardHighlightText: "#ffffff",
+    heroCardHighlightIconBg: "#facc15",
+    heroCardHighlightIconColor: "#0a0f0d",
+    heroCardBorder: "rgba(250, 204, 21, 0.34)",
+    heroImageSurface: "framed-card",
+    heroStampBg: "rgba(10, 15, 13, 0.92)",
+    heroStampBorder: "rgba(250, 204, 21, 0.70)",
+    heroStampText: "#ffffff",
+    heroStampAccent: "#facc15",
+    heroIsDarkText: false,
+
+    lightBg: (gx, gy) =>
+      `radial-gradient(ellipse 100% 70% at ${gx} ${gy}, #dcfce7 0%, #f4fbf7 52%, #ffffff 100%)`,
+    lightGlow: "rgba(22, 163, 74, 0.18)",
+    lightGridDot: "rgba(8, 116, 67, 0.11)",
+    lightWave: "rgba(8, 116, 67, 0.08)",
+    lightText: "#0a0f0d",
+    lightSubtext: "#334155",
+    lightAccentText: "#087443",
+    lightUnderline: "#16a34a",
+    lightThread: "#087443",
+    lightHighlightBg: "#facc15",
+    lightHighlightText: "#0a0f0d",
+    lightBadgeBg: "#0a0f0d",
+    lightBadgeBorder: "#087443",
+    lightBadgeText: "#ffffff",
+    lightBadgeDot: "#facc15",
+    sidebarBg: "#052e1b",
+    sidebarActiveBg: "#facc15",
+    sidebarActiveText: "#0a0f0d",
+    chartBarDefault: "#087443",
+    chartBarPeak: "#facc15",
+    ctaPillBg: "#facc15",
+    ctaPillText: "#0a0f0d",
+    ctaPillShadow: "0 20px 52px rgba(250, 204, 21, 0.44), 0 4px 14px rgba(10, 15, 13, 0.18)",
+    brandPillBg: "#0a0f0d",
+    brandPillAccent: "#facc15",
+    searchRingColor: "rgba(22, 163, 74, 0.24)",
+    searchBorderActive: "#087443",
+    searchBtnBg: "#087443",
+    searchBtnText: "#ffffff",
+    searchIconBg: "#0a0f0d",
+    searchIconColor: "#facc15",
+    speedBadgeDark: true,
+  },
 };
 
 /**
  * Named theme registry for reusable prompts & compositions.
- * - "Blue-500"  (v1) -> blue500
- * - "skyAiry"   (v2) -> skyAiry
- * - "IceCobalt" (v3) -> iceCobalt
+ * - "Blue-500"      (v1) -> blue500
+ * - "skyAiry"       (v2) -> skyAiry
+ * - "IceCobalt"     (v3) -> iceCobalt
+ * - "PharmaEmerald" (v4) -> pharmaEmerald
  */
 export const THEME_REGISTRY = {
   "Blue-500": THEME_PALETTES.blue500,
   skyAiry: THEME_PALETTES.skyAiry,
   IceCobalt: THEME_PALETTES.iceCobalt,
+  PharmaEmerald: THEME_PALETTES.pharmaEmerald,
 } as const;
 
 export type RegisteredThemeName = keyof typeof THEME_REGISTRY;
@@ -297,6 +368,15 @@ export const resolveThemeVariant = (name?: string): ThemeVariantId => {
   const key = (name ?? "").trim().toLowerCase().replace(/[\s_]+/g, "-");
   if (key === "v2" || key === "skyairy" || key === "sky-airy") return "skyAiry";
   if (key === "v3" || key === "icecobalt" || key === "ice-cobalt") return "iceCobalt";
+  if (
+    key === "v4" ||
+    key === "pharmaemerald" ||
+    key === "pharma-emerald" ||
+    key === "pharmacy" ||
+    key === "green"
+  ) {
+    return "pharmaEmerald";
+  }
   return "blue500";
 };
 

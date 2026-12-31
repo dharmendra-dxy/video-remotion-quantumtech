@@ -2,7 +2,7 @@
 
 Reusable blueprint for producing **9:16 vertical motion-graphics reels (`1080×1920`, `30 fps`, `30–40s`)** in the QuantumTech Digital visual system.
 
-> **Quick usage:** Next time you ask for a video, just mention the registered theme name — **`Blue-500`**, **`skyAiry`**, or **`IceCobalt`** — and follow that exact preset below.
+> **Quick usage:** Next time you ask for a video, just mention the registered theme name — **`Blue-500`**, **`skyAiry`**, **`IceCobalt`**, or **`PharmaEmerald`** — and follow that exact preset below.
 
 ---
 
@@ -13,8 +13,9 @@ Reusable blueprint for producing **9:16 vertical motion-graphics reels (`1080×1
 | **`Blue-500`** | `v1` | `"blue500"` | `SchoolReel-Blue500` | Vibrant Tailwind `blue-500` SaaS, energetic & bold |
 | **`skyAiry`** | `v2` | `"skyAiry"` | `SchoolReel-SkyAiry` | Airy all-light sky blue & white, clean Apple/EdTech feel |
 | **`IceCobalt`** | `v3` | `"iceCobalt"` | `SchoolReel-IceCobalt` | Editorial ice-blue wash + royal cobalt, sharp & authoritative |
+| **`PharmaEmerald`** | `v4` | `"pharmaEmerald"` | `PharmacyPH1-Emerald` | Light-to-dark green + yellow + white + black; built for pharmacy, healthcare & UP FSDA compliance reels |
 
-All three themes are registered in code inside `src/theme.tsx` via `THEME_REGISTRY` and `resolveThemeVariant(name)`.
+All four themes are registered in code inside `src/theme.tsx` via `THEME_REGISTRY` and `resolveThemeVariant(name)`.
 
 ### Exact Palette Specifications
 
@@ -66,8 +67,28 @@ All three themes are registered in code inside `src/theme.tsx` via `THEME_REGIST
   - CTA pill button: bg `#1d4ed8`, text `#ffffff` · Brand accent word: `#60a5fa`
   - Reference output: `out/reel-v3-ice-cobalt.mp4`
 
+#### `PharmaEmerald` (`v4` — `themeVariant: "pharmaEmerald"`) *(Pharmacy & Healthcare)*
+- **Primary/Hero scenes (dark-emerald gradient):**
+  - Background: `radial-gradient(ellipse 100% 80% at gx gy, #16a34a 0%, #0d7a46 48%, #053e25 100%)` *(light green center fading into deep dark green)*
+  - Ambient glow: `rgba(250, 204, 21, 0.24)` *(warm yellow bloom)* · Dot grid: `rgba(255, 255, 255, 0.16)` · Waves: `rgba(255, 255, 255, 0.11)`
+  - Headline text: `#ffffff` · Subtext: `rgba(236, 253, 245, 0.92)` · Accent / Underline: `#facc15` (**yellow**) · Thread: `#fde047`
+  - Marker highlight: bg `#facc15` (yellow), text `#0a0f0d` (black)
+  - Top badge: bg `rgba(10, 15, 13, 0.62)` (black translucent), border `rgba(250, 204, 21, 0.72)`, text `#ffffff`, dot `#facc15`
+  - Highlighted card: bg `#0a0f0d` (black), text `#ffffff`, icon bg `#facc15` (yellow), icon `#0a0f0d` (black)
+  - Stamp pill: bg `rgba(10, 15, 13, 0.92)`, border `rgba(250, 204, 21, 0.70)`, text `#ffffff`, accent `#facc15`
+  - **Screenshot / visual framing:** **Framed rounded browser/device card** (`borderRadius: 28–36`, crisp white or dark `#0a0f0d` bezel with subtle yellow rim highlight) so light pharmacy website screenshots pop sharply off the green canvas.
+- **Light scenes (white + soft mint-green wash):**
+  - Background: `radial-gradient(ellipse 100% 70% at gx gy, #dcfce7 0%, #f4fbf7 52%, #ffffff 100%)`
+  - Ambient glow: `rgba(22, 163, 74, 0.18)` · Dot grid: `rgba(8, 116, 67, 0.11)` · Waves: `rgba(8, 116, 67, 0.08)`
+  - Headline text: `#0a0f0d` (black) · Subtext: `#334155` · Accent: `#087443` *(matches `open-pharmacy` brand emerald)* · Underline: `#16a34a` · Thread: `#087443`
+  - Marker highlight: bg `#facc15`, text `#0a0f0d`
+  - Top badge: bg `#0a0f0d` (black), border `#087443`, text `#ffffff`, dot `#facc15` (yellow)
+  - Sidebar & logo pill: `#052e1b` / `#0a0f0d` · Active nav item: `#facc15` (black text `#0a0f0d`) · Peak chart bar: `#facc15` · Default bars: `#087443`
+  - CTA pill button: bg `#facc15`, text `#0a0f0d` · Brand accent word: `#facc15`
+  - Reference output: `out/PharmacyPH1-Emerald.mp4`
+
 ### Prompt Template for Future Videos
-> *"Create a 9:16 QuantumTech Digital reel using the **`[Blue-500 | skyAiry | IceCobalt]`** theme following `docs/BLUE_THEME_REEL_GUIDE.md`. Script: [paste script]. Keep bottom 30% text-free."*
+> *"Create a 9:16 QuantumTech Digital reel using the **`[Blue-500 | skyAiry | IceCobalt | PharmaEmerald]`** theme following `docs/BLUE_THEME_REEL_GUIDE.md`. Script: [paste script]. Keep bottom 30% text-free."*
 
 ---
 
@@ -178,6 +199,10 @@ npx remotion render SchoolReel-SkyAiry out/reel-v2-sky-airy.mp4 \
 npx remotion render SchoolReel-IceCobalt out/reel-v3-ice-cobalt.mp4 \
   --chrome-mode=chrome-for-testing --gl=angle --concurrency=2
 
+# PharmaEmerald (v4 — Pharmacy Script 1)
+npx remotion render PharmacyPH1-Emerald out/PharmacyPH1-Emerald.mp4 \
+  --chrome-mode=chrome-for-testing --gl=angle --concurrency=2
+
 # Quick single-frame visual check
 npx remotion still SchoolReel-Blue500 out/check.png --frame=95 \
   --chrome-mode=chrome-for-testing --gl=angle
@@ -189,7 +214,7 @@ npx remotion still SchoolReel-Blue500 out/check.png --frame=95 \
 
 ## 8. Quick Checklist for Creating a New Video
 
-1. Pick the registered theme: **`Blue-500`**, **`skyAiry`**, or **`IceCobalt`** (use `resolveThemeVariant(name)` in code).
+1. Pick the registered theme: **`Blue-500`**, **`skyAiry`**, **`IceCobalt`**, or **`PharmaEmerald`** (use `resolveThemeVariant(name)` in code).
 2. Update or duplicate scenes under `src/scenes/`.
 3. Confirm **every text element, pill, button, label, and input ends above `y = 1320 px`** (bottom 30% strictly text-free).
 4. Keep `BrandLogo` pointing to `public/logo/quantumtechdigital_logo.jpeg`.

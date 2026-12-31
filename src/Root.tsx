@@ -15,6 +15,8 @@ import { MedicalShopMS4 } from "./medical-shop/ms4/MedicalShopMS4";
 import { MS4_TOTAL_FRAMES } from "./medical-shop/ms4/config";
 import { GymReel } from "./gym/GymReel";
 import { GYM_TOTAL_FRAMES } from "./gym/config";
+import { PharmacyPH1 } from "./pharmacy/ph1/PharmacyPH1";
+import { PH1_TOTAL_FRAMES } from "./pharmacy/ph1/config";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -195,6 +197,17 @@ export const RemotionRoot: React.FC = () => {
         width={VIDEO_WIDTH}
         height={VIDEO_HEIGHT}
         defaultProps={{ themeVariant: "skyAiry" }}
+      />
+
+      {/* Pharmacy PH1 · Script 1 Lucknow Shutdown Redesign (PharmaEmerald theme, ph1.mp3, 49.6s) */}
+      <Composition
+        id="PharmacyPH1-Emerald"
+        component={PharmacyPH1}
+        durationInFrames={PH1_TOTAL_FRAMES}
+        fps={VIDEO_FPS}
+        width={VIDEO_WIDTH}
+        height={VIDEO_HEIGHT}
+        defaultProps={{ themeVariant: "pharmaEmerald" }}
       />
     </>
   );
