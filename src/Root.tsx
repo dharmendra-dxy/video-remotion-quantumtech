@@ -11,6 +11,8 @@ import { MedicalShopMS2 } from "./medical-shop/ms2/MedicalShopMS2";
 import { MS2_TOTAL_FRAMES } from "./medical-shop/ms2/config";
 import { MedicalShopMS3 } from "./medical-shop/ms3/MedicalShopMS3";
 import { MS3_TOTAL_FRAMES } from "./medical-shop/ms3/config";
+import { MedicalShopMS4 } from "./medical-shop/ms4/MedicalShopMS4";
+import { MS4_TOTAL_FRAMES } from "./medical-shop/ms4/config";
 import { GymReel } from "./gym/GymReel";
 import { GYM_TOTAL_FRAMES } from "./gym/config";
 
@@ -171,6 +173,17 @@ export const RemotionRoot: React.FC = () => {
         width={VIDEO_WIDTH}
         height={VIDEO_HEIGHT}
         defaultProps={{ themeVariant: "iceCobalt" }}
+      />
+
+      {/* Medical Shop MS4 · 11 PM Night Shutter -> Website Flow (ms4.mp3, 31.0s, Blue-500 theme) */}
+      <Composition
+        id="MedicalShopMS4-Blue500"
+        component={MedicalShopMS4}
+        durationInFrames={MS4_TOTAL_FRAMES}
+        fps={VIDEO_FPS}
+        width={VIDEO_WIDTH}
+        height={VIDEO_HEIGHT}
+        defaultProps={{ themeVariant: "blue500" }}
       />
 
       {/* GYM · Gym Website from ₹4,999 (skyAiry primary, voiceover slot ready) */}
