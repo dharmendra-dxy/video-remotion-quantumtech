@@ -19,6 +19,12 @@ import { PharmacyPH1 } from "./pharmacy/ph1/PharmacyPH1";
 import { PH1_TOTAL_FRAMES } from "./pharmacy/ph1/config";
 import { PharmacyPH2 } from "./pharmacy/ph2/PharmacyPH2";
 import { PH2_TOTAL_FRAMES } from "./pharmacy/ph2/config";
+import { PharmacyPH3 } from "./pharmacy/ph3/PharmacyPH3";
+import { PH3_TOTAL_FRAMES } from "./pharmacy/ph3/config";
+import { PharmacyPH4 } from "./pharmacy/ph4/PharmacyPH4";
+import { PH4_TOTAL_FRAMES } from "./pharmacy/ph4/config";
+import { PharmacyPH5 } from "./pharmacy/ph5/PharmacyPH5";
+import { PH5_TOTAL_FRAMES } from "./pharmacy/ph5/config";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -217,6 +223,39 @@ export const RemotionRoot: React.FC = () => {
         id="PharmacyPH2-Emerald"
         component={PharmacyPH2}
         durationInFrames={PH2_TOTAL_FRAMES}
+        fps={VIDEO_FPS}
+        width={VIDEO_WIDTH}
+        height={VIDEO_HEIGHT}
+        defaultProps={{ themeVariant: "pharmaEmerald" }}
+      />
+
+      {/* Pharmacy PH3 · Script 3 Weekly Stock Update Exhaustion (PharmaEmerald theme, ph3.mp3, 50.7s) */}
+      <Composition
+        id="PharmacyPH3-Emerald"
+        component={PharmacyPH3}
+        durationInFrames={PH3_TOTAL_FRAMES}
+        fps={VIDEO_FPS}
+        width={VIDEO_WIDTH}
+        height={VIDEO_HEIGHT}
+        defaultProps={{ themeVariant: "pharmaEmerald" }}
+      />
+
+      {/* Pharmacy PH4 · Script 4 Marg ERP Double Entry (PharmaEmerald theme, ph4.mp3, 45.8s) */}
+      <Composition
+        id="PharmacyPH4-Emerald"
+        component={PharmacyPH4}
+        durationInFrames={PH4_TOTAL_FRAMES}
+        fps={VIDEO_FPS}
+        width={VIDEO_WIDTH}
+        height={VIDEO_HEIGHT}
+        defaultProps={{ themeVariant: "pharmaEmerald" }}
+      />
+
+      {/* Pharmacy PH5 · Script 5 Hospital vs Retail PTR/PTC Trap (PharmaEmerald theme, ph5.mp3, 47.7s) */}
+      <Composition
+        id="PharmacyPH5-Emerald"
+        component={PharmacyPH5}
+        durationInFrames={PH5_TOTAL_FRAMES}
         fps={VIDEO_FPS}
         width={VIDEO_WIDTH}
         height={VIDEO_HEIGHT}
