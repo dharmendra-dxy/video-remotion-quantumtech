@@ -17,6 +17,8 @@ import { GymReel } from "./gym/GymReel";
 import { GYM_TOTAL_FRAMES } from "./gym/config";
 import { PharmacyPH1 } from "./pharmacy/ph1/PharmacyPH1";
 import { PH1_TOTAL_FRAMES } from "./pharmacy/ph1/config";
+import { PharmacyPH2 } from "./pharmacy/ph2/PharmacyPH2";
+import { PH2_TOTAL_FRAMES } from "./pharmacy/ph2/config";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -204,6 +206,17 @@ export const RemotionRoot: React.FC = () => {
         id="PharmacyPH1-Emerald"
         component={PharmacyPH1}
         durationInFrames={PH1_TOTAL_FRAMES}
+        fps={VIDEO_FPS}
+        width={VIDEO_WIDTH}
+        height={VIDEO_HEIGHT}
+        defaultProps={{ themeVariant: "pharmaEmerald" }}
+      />
+
+      {/* Pharmacy PH2 · Script 2 Drug Inspector Surprise Panic (PharmaEmerald theme, ph2.mp3, 47.2s) */}
+      <Composition
+        id="PharmacyPH2-Emerald"
+        component={PharmacyPH2}
+        durationInFrames={PH2_TOTAL_FRAMES}
         fps={VIDEO_FPS}
         width={VIDEO_WIDTH}
         height={VIDEO_HEIGHT}
