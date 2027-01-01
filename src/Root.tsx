@@ -31,6 +31,10 @@ import { PharmacyPH7 } from "./pharmacy/ph7/PharmacyPH7";
 import { PH7_TOTAL_FRAMES } from "./pharmacy/ph7/config";
 import { PharmacyPH8 } from "./pharmacy/ph8/PharmacyPH8";
 import { PH8_TOTAL_FRAMES } from "./pharmacy/ph8/config";
+import { PharmacyPH9 } from "./pharmacy/ph9/PharmacyPH9";
+import { PH9_TOTAL_FRAMES } from "./pharmacy/ph9/config";
+import { PharmacyPH10 } from "./pharmacy/ph10/PharmacyPH10";
+import { PH10_TOTAL_FRAMES } from "./pharmacy/ph10/config";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -295,6 +299,28 @@ export const RemotionRoot: React.FC = () => {
         id="PharmacyPH8-Emerald"
         component={PharmacyPH8}
         durationInFrames={PH8_TOTAL_FRAMES}
+        fps={VIDEO_FPS}
+        width={VIDEO_WIDTH}
+        height={VIDEO_HEIGHT}
+        defaultProps={{ themeVariant: "pharmaEmerald" }}
+      />
+
+      {/* Pharmacy PH9 · Script 9 Registered Pharmacist Section (PharmaEmerald theme, ph9.mp3, 48.7s) */}
+      <Composition
+        id="PharmacyPH9-Emerald"
+        component={PharmacyPH9}
+        durationInFrames={PH9_TOTAL_FRAMES}
+        fps={VIDEO_FPS}
+        width={VIDEO_WIDTH}
+        height={VIDEO_HEIGHT}
+        defaultProps={{ themeVariant: "pharmaEmerald" }}
+      />
+
+      {/* Pharmacy PH10 · Script 10 60s Admin Tour (PharmaEmerald theme, ph10.mp3, 53.3s) */}
+      <Composition
+        id="PharmacyPH10-Emerald"
+        component={PharmacyPH10}
+        durationInFrames={PH10_TOTAL_FRAMES}
         fps={VIDEO_FPS}
         width={VIDEO_WIDTH}
         height={VIDEO_HEIGHT}
