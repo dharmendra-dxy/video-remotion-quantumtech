@@ -25,6 +25,12 @@ import { PharmacyPH4 } from "./pharmacy/ph4/PharmacyPH4";
 import { PH4_TOTAL_FRAMES } from "./pharmacy/ph4/config";
 import { PharmacyPH5 } from "./pharmacy/ph5/PharmacyPH5";
 import { PH5_TOTAL_FRAMES } from "./pharmacy/ph5/config";
+import { PharmacyPH6 } from "./pharmacy/ph6/PharmacyPH6";
+import { PH6_TOTAL_FRAMES } from "./pharmacy/ph6/config";
+import { PharmacyPH7 } from "./pharmacy/ph7/PharmacyPH7";
+import { PH7_TOTAL_FRAMES } from "./pharmacy/ph7/config";
+import { PharmacyPH8 } from "./pharmacy/ph8/PharmacyPH8";
+import { PH8_TOTAL_FRAMES } from "./pharmacy/ph8/config";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -256,6 +262,39 @@ export const RemotionRoot: React.FC = () => {
         id="PharmacyPH5-Emerald"
         component={PharmacyPH5}
         durationInFrames={PH5_TOTAL_FRAMES}
+        fps={VIDEO_FPS}
+        width={VIDEO_WIDTH}
+        height={VIDEO_HEIGHT}
+        defaultProps={{ themeVariant: "pharmaEmerald" }}
+      />
+
+      {/* Pharmacy PH6 · Script 6 Classic vs Bento UI (PharmaEmerald theme, ph6.mp3, 55.1s) */}
+      <Composition
+        id="PharmacyPH6-Emerald"
+        component={PharmacyPH6}
+        durationInFrames={PH6_TOTAL_FRAMES}
+        fps={VIDEO_FPS}
+        width={VIDEO_WIDTH}
+        height={VIDEO_HEIGHT}
+        defaultProps={{ themeVariant: "pharmaEmerald" }}
+      />
+
+      {/* Pharmacy PH7 · Script 7 Drive PDF QR vs Pro Standee (PharmaEmerald theme, ph7.mp3, 53.8s) */}
+      <Composition
+        id="PharmacyPH7-Emerald"
+        component={PharmacyPH7}
+        durationInFrames={PH7_TOTAL_FRAMES}
+        fps={VIDEO_FPS}
+        width={VIDEO_WIDTH}
+        height={VIDEO_HEIGHT}
+        defaultProps={{ themeVariant: "pharmaEmerald" }}
+      />
+
+      {/* Pharmacy PH8 · Script 8 Compliance -> Local Growth (PharmaEmerald theme, ph8.mp3, 45.0s) */}
+      <Composition
+        id="PharmacyPH8-Emerald"
+        component={PharmacyPH8}
+        durationInFrames={PH8_TOTAL_FRAMES}
         fps={VIDEO_FPS}
         width={VIDEO_WIDTH}
         height={VIDEO_HEIGHT}
